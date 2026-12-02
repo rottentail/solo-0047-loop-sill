@@ -49,6 +49,10 @@
     {
       "workflow_id": "rehearse",
       "command": "python3 -m loopsill walkthrough rehearse"
+    },
+    {
+      "workflow_id": "bridge",
+      "command": "python3 -m loopsill walkthrough bridge"
     }
   ]
 }

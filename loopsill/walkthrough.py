@@ -10,7 +10,7 @@ from .clock import Clock
 from .demos import demo_capture
 from .errors import MediaError
 from .handoff import PICTURE, archive
-from .offline import open_handoff, rehearse
+from .offline import open_handoff, origins_report, rehearse
 from .server import ProjectionServer
 from .verify import read_members
 from .workbench import Workbench
@@ -154,8 +154,71 @@ def rehearsal(app, root, item):
     return data
 
 
+def bridge_case(app, root):
+    """两套可登记素材：同尺寸同标称帧率，拾音偏移非零且声道规格不同。"""
+    first = app.demo('pendulum')
+    second = app.demo('secondtake')
+    choice = dict(kind='bridge', second=second['id'], overlap=4, pieces=[
+        dict(capture=first['id'], start=6, end=63, offset=0),
+        dict(capture=second['id'], start=0, end=32, offset=601)])
+    require(first['width'] == second['width'] and first['fps'] == second['fps'],
+            '桥接素材须同画格大小和标称帧率')
+    require(first['channels'] != second['channels'], '桥接素材须采用不同声道规格')
+    require(second['suggested']['offset'] != 0, '第二组素材须有非零拾音偏移')
+    return first, second, choice
+
+
+def bridge(app, root, _item):
+    first, second, choice = bridge_case(app, root)
+    info = app.bridge_info(first['id'], second['id'], choice)
+    plan = info['plan']
+    ab, ba = plan['junctions']
+    require(plan['frame_count'] == choice['pieces'][0]['end'] - choice['pieces'][0]['start']
+            + choice['pieces'][1]['end'] - choice['pieces'][1]['start'] - 2 * choice['overlap'],
+            '整圈由两段直通和两处交叠组成')
+    require(ab['kind'] == 'ab' and ba['kind'] == 'ba' and ba['index'] == plan['frame_count'] - choice['overlap'],
+            '两个接点须分别落在 A 到 B 和 B 到 A 的收束处')
+    origins = app.bridge_frame_origins(first['id'], second['id'], choice, ab['index'])['origins']
+    require(len(origins) == 2 and origins[0]['capture'] == first['id'] and origins[1]['capture'] == second['id'],
+            '交叠画格须同时保留两组来源')
+    require(info['before']['ab']['tail']['capture'] == first['id']
+            and info['before']['ba']['tail']['capture'] == second['id'],
+            '每个接点须各自保留来源')
+    require(all(channel['jump'] >= 0 and channel['window_rms'] >= 0 for channel in info['before']['ab']['channels']),
+            '每个接点须保留逐声道可听读数')
+    rejected = rejects(lambda: app.bridge_info(first['id'], second['id'],
+                                                dict(choice, pieces=[dict(choice['pieces'][0], capture=second['id']),
+                                                                     choice['pieces'][1]])), 400)
+    first_draft = app.save_bridge(first['id'], second['id'], choice, 0)
+    summary = app.freeze_bridge(first['id'], second['id'], first_draft['revision'])
+    blob = app.store.handoff(summary['id'])[1]
+    require(app.store.handoff(summary['id'])[1] == blob and app.store.bridge_handoffs(first['id'], second['id']),
+            '桥接封存须可重取')
+    path = Path(root) / 'bridge.zip'
+    path.write_bytes(blob)
+    report = origins_report(path, ab['index'])
+    require(report['origins'][0]['capture'] == first['id'] and report['junctions'][0]['kind'] == 'ab',
+            '接收方须能查交叠画格来源')
+    manifest, video, audio = open_handoff(path)
+    require(audio.channels == max(first['channels'], second['channels'])
+            and len(video.frames) == plan['frame_count'] and audio.frames == plan['sample_count'],
+            '桥接成片须按较大声道规格并在绝对画格时钟上取边界')
+    members = read_members(path.read_bytes())
+    members[PICTURE] = members[PICTURE][:-1]
+    path.write_bytes(archive(members))
+    error = rejects(lambda: open_handoff(path), 400)
+    markers = info['after']['junctions']
+    require(all(marker['marker']['nonzero'] and marker['marker']['final_weight'][0] > 0 for marker in markers),
+            '交叠不能吞掉任一段自己的末尾标记')
+    return dict(first=first['id'], second=second['id'], frame_count=plan['frame_count'],
+                sample_count=plan['sample_count'], channels=audio.channels,
+                junctions=plan['junctions'], before=info['before'], markers=[m['marker'] for m in markers],
+                origins=report['origins'], error=error)
+
+
 FLOWS = dict(ingest=ingest, measure=measurement, scan=search, save=save, inspect=inspect,
-             preview=preview, freeze=freeze, download=download, verify=verify, rehearse=rehearsal)
+             preview=preview, freeze=freeze, download=download, verify=verify, rehearse=rehearsal,
+             bridge=bridge)
 
 
 def exercise(name):

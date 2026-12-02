@@ -110,6 +110,11 @@
       "id": "repetition",
       "path": "loopsill/repetition.py",
       "responsibility": "估算输出限制并计算多圈的绝对样本边界"
+    },
+    {
+      "id": "bridge",
+      "path": "loopsill/bridge.py",
+      "responsibility": "双源片段、两个接点与交叠来源映射"
     }
   ],
   "workflows": [
@@ -299,6 +304,30 @@
         "clock",
         "sound",
         "handoff"
+      ]
+    },
+    {
+      "id": "bridge",
+      "name": "把两组素材接成一个完整环带",
+      "entry": "POST /api/bridges/{first}/{second}/preview",
+      "success": "两处接点各自保留来源与可听读数，交叠画格保留两组来源且末尾标记非零",
+      "failure": "画格大小或标称帧率不同、尺寸不符或拾音覆盖不足时拒绝",
+      "verification": "python3 -m loopsill walkthrough bridge",
+      "steps": [
+        "双源接点与来源映射",
+        "两处接点各自保留来源与可听读数，交叠画格保留两组来源且末尾标记非零"
+      ],
+      "module_ids": [
+        "bridge",
+        "workbench",
+        "store",
+        "handoff",
+        "verify",
+        "offline",
+        "selection",
+        "clock",
+        "metrics",
+        "sound"
       ]
     }
   ],

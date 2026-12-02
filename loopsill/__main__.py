@@ -5,7 +5,7 @@ import sys
 from .demos import DEMO_LABELS
 from .errors import MediaError
 from .identity import json_bytes
-from .offline import export_demo, open_handoff, rehearse
+from .offline import export_demo, open_handoff, origins_report, rehearse
 from .server import serve
 
 
@@ -24,6 +24,9 @@ def main():
     repeat.add_argument('bundle', type=Path)
     repeat.add_argument('output', type=Path)
     repeat.add_argument('--turns', required=True, type=int)
+    origins = commands.add_parser('origins', help='查询接收环带某输出画格的来源')
+    origins.add_argument('bundle', type=Path)
+    origins.add_argument('index', type=int)
     walkthrough = commands.add_parser('walkthrough', help='用合成素材演练一个生产流程')
     from .walkthrough import FLOWS, exercise
     walkthrough.add_argument('workflow', choices=FLOWS)
@@ -40,6 +43,8 @@ def main():
             report, _, _ = open_handoff(args.bundle)
         elif args.action == 'rehearse':
             report = rehearse(args.bundle, args.output, args.turns)
+        elif args.action == 'origins':
+            report = origins_report(args.bundle, args.index)
         else:
             report = exercise(args.workflow)
         print(json_bytes(report).decode('utf-8'))

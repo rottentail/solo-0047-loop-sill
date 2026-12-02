@@ -21,6 +21,18 @@ CREATE TABLE IF NOT EXISTS handoff (
     FOREIGN KEY(capture_id, revision) REFERENCES draft(capture_id, revision),
     UNIQUE(capture_id, revision)
 );
+CREATE TABLE IF NOT EXISTS bridge_draft (
+    capture_id TEXT NOT NULL REFERENCES capture(id),
+    second_capture_id TEXT NOT NULL REFERENCES capture(id),
+    revision INTEGER NOT NULL,
+    choice TEXT NOT NULL, PRIMARY KEY(capture_id, second_capture_id, revision)
+);
+CREATE TABLE IF NOT EXISTS bridge_handoff (
+    id TEXT PRIMARY KEY,
+    capture_id TEXT NOT NULL, second_capture_id TEXT NOT NULL, revision INTEGER NOT NULL,
+    summary TEXT NOT NULL, bundle BLOB NOT NULL,
+    UNIQUE(capture_id, second_capture_id, revision)
+);
 '''
 
 
@@ -115,6 +127,63 @@ class Store:
     def handoff(self, key):
         with self.connect() as db:
             row = db.execute('SELECT summary, bundle FROM handoff WHERE id = ?', (key,)).fetchone()
+            if row is None:
+                row = db.execute('SELECT summary, bundle FROM bridge_handoff WHERE id = ?', (key,)).fetchone()
         if row is None:
             raise MediaError('封存环带不存在', status=404)
         return decode(row[0]), row[1]
+
+    def save_bridge(self, key, second_key, spec, expected):
+        with self.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
+            latest = db.execute('SELECT coalesce(max(revision), 0) FROM bridge_draft '
+                                'WHERE capture_id = ? AND second_capture_id = ?',
+                                (key, second_key)).fetchone()[0]
+            if latest != expected:
+                raise MediaError(f'桥接稿已更新，目前为第 {latest} 稿', status=409)
+            revision = latest + 1
+            db.execute('INSERT INTO bridge_draft VALUES (?, ?, ?, ?)',
+                       (key, second_key, revision, json_bytes(spec.record())))
+        return dict(revision=revision, bridge=spec.record())
+
+    def bridge_drafts(self, key, second_key):
+        self.capture_info(key)
+        self.capture_info(second_key)
+        with self.connect() as db:
+            rows = db.execute('SELECT revision, choice FROM bridge_draft '
+                              'WHERE capture_id = ? AND second_capture_id = ? ORDER BY revision DESC',
+                              (key, second_key))
+            return [dict(revision=row['revision'], bridge=decode(row['choice'])) for row in rows]
+
+    def bridge_draft(self, key, second_key, rev):
+        with self.connect() as db:
+            row = db.execute('SELECT choice FROM bridge_draft '
+                             'WHERE capture_id = ? AND second_capture_id = ? AND revision = ?',
+                             (key, second_key, rev)).fetchone()
+        if row is None:
+            raise MediaError('桥接稿不存在', status=404)
+        return decode(row[0])
+
+    def put_bridge_handoff(self, summary, blob):
+        with self.connect() as db:
+            db.execute('INSERT OR IGNORE INTO bridge_handoff VALUES (?, ?, ?, ?, ?, ?)',
+                       (summary['id'], summary['capture_id'], summary['second_capture_id'],
+                        summary['revision'], json_bytes(summary), blob))
+        return self.bridge_handoff_by_revision(summary['capture_id'], summary['second_capture_id'],
+                                               summary['revision'])
+
+    def bridge_handoff_by_revision(self, key, second_key, revision):
+        with self.connect() as db:
+            row = db.execute('SELECT summary FROM bridge_handoff '
+                             'WHERE capture_id = ? AND second_capture_id = ? AND revision = ?',
+                             (key, second_key, revision)).fetchone()
+        return decode(row[0]) if row is not None else None
+
+    def bridge_handoffs(self, key, second_key):
+        self.capture_info(key)
+        self.capture_info(second_key)
+        with self.connect() as db:
+            rows = db.execute('SELECT summary FROM bridge_handoff '
+                              'WHERE capture_id = ? AND second_capture_id = ? ORDER BY revision DESC',
+                              (key, second_key))
+            return [decode(row[0]) for row in rows]

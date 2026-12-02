@@ -49,3 +49,14 @@ def export_demo(directory, kind):
         rmtree(root)
         raise
     return selection
+
+
+def origins_report(path, index):
+    """接收方按输出画格查询交叠画格所属来源。"""
+    from .bridge import frame_origins, junction_at
+    from .verify import verify_handoff
+
+    manifest, _, _ = verify_handoff(Path(path).read_bytes())
+    if manifest.get('kind') != 'bridge':
+        raise MediaError('该环带不是双源桥接，没有来源映射')
+    return dict(index=index, origins=frame_origins(manifest, index), junctions=junction_at(manifest, index))
