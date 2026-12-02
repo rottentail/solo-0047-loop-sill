@@ -25,7 +25,9 @@ class Handler(BaseHTTPRequestHandler):
         self.respond(post)
 
     def respond(self, action):
-        if not self.server.slots.acquire(blocking=False):
+        # 本地工位会同时铺开几十张画格 PNG；槽位满时短暂排队而不是立即 503，
+        # 只有长时间拿不到处理槽（例如正在物化封包）才向浏览器返回背压错误。
+        if not self.server.slots.acquire(timeout=30):
             self.reply(*result({'error': '工位正处理多项媒体操作，请稍候'}, 503))
             return
         try:

@@ -1,6 +1,7 @@
 from functools import lru_cache
 
-from .demos import DEMO_LABELS, demo_capture
+from .align import align_evidence, evidence_brief
+from .demos import DEMO_LABELS, demo_capture, resolve_demo_kind
 from .errors import MediaError, integer
 from .identity import valid_id
 from .handoff import make_handoff
@@ -8,7 +9,7 @@ from .metrics import measure
 from .preview import compile_preview
 from .raster import atlas_info, atlas_png, frame_png
 from .search import scan
-from .selection import available, interpret
+from .selection import available, coverage_report, interpret, parse_selection
 from .source import decode_capture
 from .store import Store
 from .waveform import waveform
@@ -20,6 +21,7 @@ class Workbench:
         self._load = lru_cache(maxsize=2)(self._read_source)
         self._preview = lru_cache(maxsize=2)(self._render)
         self._sheet = lru_cache(maxsize=12)(self._render_sheet)
+        self._frame_png = lru_cache(maxsize=256)(self._render_frame_png)
 
     def _read_source(self, key):
         source = decode_capture(*self.store.source_bytes(key))
@@ -37,11 +39,24 @@ class Workbench:
         return self.store.register(item, picture, sound, label.strip(), suggested or available(item))
 
     def demo(self, kind):
+        canonical = resolve_demo_kind(kind)
         picture, sound, selection = demo_capture(kind)
-        return self.register(DEMO_LABELS[kind], picture, sound, selection)
+        return self.register(DEMO_LABELS[canonical], picture, sound, selection)
 
     def choice(self, key, raw):
         return interpret(self.capture(key), raw)
+
+    def coverage(self, key, raw):
+        capture = self.capture(key)
+        return coverage_report(capture, parse_selection(capture, raw))
+
+    def evidence(self, key, bins=420):
+        return evidence_brief(self.capture(key), bins)
+
+    def align(self, key, body):
+        capture = self.capture(key)
+        return align_evidence(capture, body.get('marks'), body.get('selection'),
+                              auto=bool(body.get('auto')))
 
     def measure(self, key, raw):
         capture = self.capture(key)
@@ -55,9 +70,14 @@ class Workbench:
         capture = self.capture(key)
         return waveform(capture, interpret(capture, raw), bins)
 
+    def _render_frame_png(self, key, index):
+        video = self.capture(key).video
+        return frame_png(video, video.frames[index])
+
     def source_frame(self, key, index):
         video = self.capture(key).video
-        return frame_png(video, video.frames[integer(index, '来源画格', 0, len(video.frames) - 1)])
+        index = integer(index, '来源画格', 0, len(video.frames) - 1)
+        return self._frame_png(key, index)
 
     def _render(self, key, selection):
         return compile_preview(self.capture(key), selection)

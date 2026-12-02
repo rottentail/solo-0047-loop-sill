@@ -1,4 +1,5 @@
 from pathlib import Path
+from fractions import Fraction
 from tempfile import TemporaryDirectory
 from urllib.error import HTTPError
 from urllib.request import urlopen
@@ -7,7 +8,7 @@ import struct
 import wave
 
 from .clock import Clock
-from .demos import demo_capture
+from .demos import (HALL_BEAT_FRAMES, HALL_ECHO_GAP, HALL_OFFSET, demo_capture)
 from .errors import MediaError
 from .handoff import PICTURE, archive
 from .offline import open_handoff, rehearse
@@ -154,8 +155,58 @@ def rehearsal(app, root, item):
     return data
 
 
+def alignment(app, _root, _item):
+    hall = app.demo('hall')
+    key, case = hall['id'], hall['suggested']
+    brief = app.evidence(key, 360)
+    require(brief['channels'] == 2 and brief['audio_frames'] > 0, '展厅对照须给出双声道波形')
+    require(set(HALL_BEAT_FRAMES).issubset(set(brief['flash_frames'])),
+            f'灯亮画格须可检出：{brief["flash_frames"]}')
+    sided = [event for event in brief['transients'] if event['sided']]
+    require(any(event['channels'] == [1] for event in sided), '右声道单边尖峰须被检出')
+
+    auto = app.align(key, {'auto': True, 'selection': case})
+    require(abs(auto['recommended_offset'] - HALL_OFFSET) <= 12,
+            f'自动取证应找回种植偏移 {HALL_OFFSET} 附近，实际 {auto["recommended_offset"]}')
+    require(any(row.get('gap_samples') and abs(row['gap_samples'] - HALL_ECHO_GAP) <= 16
+                for row in auto['candidates']), '自动结果须包含开场双响的回响候选')
+    require(auto['ambiguity']['period_samples'] and
+            any(row.get('period_samples') for row in auto['candidates']),
+            '须列出重复脉冲周期歧义')
+    require(auto['coverage'] and auto['coverage']['fit'], '推荐偏移下当前选区须可完整预演')
+
+    zero = Clock(Fraction(30000, 1001), 44100)
+    marks = [dict(frame=frame, sample=zero.sample(frame) + HALL_OFFSET)
+             for frame in HALL_BEAT_FRAMES]
+    result = app.align(key, {'marks': marks, 'selection': case})
+    require(result['recommended_offset'] == HALL_OFFSET, '手动配对的最强证据须指向种植偏移')
+    echo_rows = [row for row in result['candidates'] if row['kind'] == 'echo']
+    require(echo_rows and any(abs(row['gap_samples'] - HALL_ECHO_GAP) <= 16 for row in echo_rows),
+            '须以证据簇形式显示相隔很近的回响候选')
+    periodic_rows = [row for row in result['candidates'] if row['kind'] == 'periodic']
+    require(periodic_rows and result['ambiguity']['period_samples'], '须显示重复脉冲周期歧义')
+    bad_periodic = next((row for row in periodic_rows if row['coverage'] and not row['coverage']['fit']), None)
+    require(bad_periodic is not None, '改选周期别名后须能看出当前选区覆盖不完整')
+    good = next(row for row in result['candidates'] if row['offset'] == HALL_OFFSET)
+    require(good['coverage'] and good['coverage']['fit'], '种植偏移下当前选区须可完整预演')
+    rejects(lambda: app.measure(key, dict(case, offset=bad_periodic['offset'])), 422)
+    preview = app.preview_info(key, case)
+    require(preview['plan']['frame_count'] == case['end'] - case['start'] - case['overlap'],
+            '找回偏移后当前选区仍须生成完整单圈预演')
+    rejects(lambda: app.align(key, {'marks': []}), 400)
+    rejects(lambda: app.align(key, {'marks': [dict(frame=999, sample=100)]}), 400)
+    return dict(capture=key, recommended=result['recommended_offset'],
+                candidates=[dict(offset=row['offset'], kind=row['kind'], votes=row['votes'],
+                                 gap=row.get('gap_samples'), period=row.get('period_samples'),
+                                 fit=row['coverage']['fit'] if row['coverage'] else None)
+                            for row in result['candidates']],
+                flashes=brief['flash_frames'], sided_spikes=sided,
+                period=result['ambiguity']['period_samples'], message=result['ambiguity']['message'])
+
+
 FLOWS = dict(ingest=ingest, measure=measurement, scan=search, save=save, inspect=inspect,
-             preview=preview, freeze=freeze, download=download, verify=verify, rehearse=rehearsal)
+             preview=preview, freeze=freeze, download=download, verify=verify, rehearse=rehearsal,
+             align=alignment)
 
 
 def exercise(name):

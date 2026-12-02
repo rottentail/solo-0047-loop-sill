@@ -59,6 +59,14 @@ def post(app, req):
         valid_id(key)
         if mode == 'measure':
             return result(app.measure(key, req.json()))
+        if mode == 'coverage':
+            return result(app.coverage(key, req.json()))
+        if mode == 'evidence':
+            body = object_fields(req.json(), (), ('bins',))
+            return result(app.evidence(key, body.get('bins', 420)))
+        if mode == 'align':
+            body = object_fields(req.json(), (), ('marks', 'selection', 'auto'))
+            return result(app.align(key, body))
         if mode == 'scan':
             body = object_fields(req.json(), ('selection', 'radius', 'focus'))
             return result(app.scan(key, body['selection'], body['radius'], body['focus']))

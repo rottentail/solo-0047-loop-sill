@@ -2,7 +2,7 @@ import argparse
 from pathlib import Path
 import sys
 
-from .demos import DEMO_LABELS
+from .demos import DEMO_ALIASES, DEMO_LABELS
 from .errors import MediaError
 from .identity import json_bytes
 from .offline import export_demo, open_handoff, rehearse
@@ -16,7 +16,7 @@ def main():
     run.add_argument('--data', type=Path, default=Path('.loopsill-data'))
     run.add_argument('--port', type=int, default=8787)
     demo = commands.add_parser('demo', help='生成可登记的演示素材')
-    demo.add_argument('kind', choices=DEMO_LABELS)
+    demo.add_argument('kind', choices=tuple(DEMO_LABELS) + tuple(DEMO_ALIASES))
     demo.add_argument('output', type=Path)
     verify = commands.add_parser('verify', help='离线核验一圈环带')
     verify.add_argument('bundle', type=Path)

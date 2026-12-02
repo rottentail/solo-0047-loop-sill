@@ -3,6 +3,7 @@ import {showCandidates, showMetrics, showSourceFrames} from './evidence.js';
 import {readHistory, showHistory} from './history.js';
 import {loadPlayer, playerEvents, prepareAudio, resetPlayer} from './audition.js';
 import {drawWave} from './wave.js';
+import {coverageState, scheduleCoverage, syncAlignment} from './align.js';
 
 const $ = selector => document.querySelector(selector);
 const picker = $('#capture');
@@ -61,6 +62,7 @@ function fill(raw, revision = 0) {
   for (const key of editable) form.elements[key].value = raw?.[key] ?? '';
   screen.revision = revision;
   invalidate(raw);
+  scheduleCoverage();
 }
 
 async function refreshHistory() {
@@ -87,9 +89,11 @@ async function selectCapture(item) {
   showHistory(null);
   if (!item) {
     $('#facts').textContent = '选择演示或登记画面与拾音。';
+    void syncAlignment(null);
     fill(null);
     return;
   }
+  void syncAlignment(item);
   const channels = item.channels === 2 ? '双声道' : '单声道';
   const fps = item.fps[1] === 1 ? item.fps[0] : item.fps.join('/');
   $('#facts').textContent = `${item.width} × ${item.height} · ${fps} 格/秒 · ${item.frame_count} 格 · ${item.sample_rate} Hz ${channels}`;
@@ -152,6 +156,11 @@ $('#preview').addEventListener('click', () => run(async () => {
   notice('正在编排一圈画格和拾音…');
   await prepareAudio();
   const raw = choice();
+  const coverage = coverageState();
+  if (coverage && coverage.fit === false) {
+    notice('当前偏移下拾音覆盖不足，选区无法完整预演；请在“对齐取证”中改选偏移或调整选区', true);
+    return;
+  }
   const path = capturePath(screen.capture.id);
   const info = await json(`${path}/preview`, raw);
   await loadPlayer(path, info, raw);

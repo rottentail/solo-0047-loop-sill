@@ -10,7 +10,7 @@
 <body>
   <header class="masthead">
     <div class="brand"><span class="brand-mark" aria-hidden="true"></span><h1>环映台</h1><span class="subtitle">放映接缝工作台</span></div>
-    <div class="demo-actions"><button type="button" data-demo="pendulum">载入青幕摆灯</button><button type="button" data-demo="counterbeat">载入双节拍幕</button></div>
+    <div class="demo-actions"><button type="button" data-demo="pendulum">载入青幕摆灯</button><button type="button" data-demo="counterbeat">载入双节拍幕</button><button type="button" data-demo="hall">载入展厅回响对照</button></div>
   </header>
   <main>
     <div class="source-bar panel">
@@ -47,12 +47,58 @@
             <label>拾音偏移（样本）<input name="offset" type="number" step="1" value="0" required></label>
           </fieldset>
         </form>
+        <div id="coverage" class="coverage" data-state="idle" aria-live="polite">载入素材后检查偏移覆盖</div>
         <div class="paired-frames">
           <figure><div class="thumb"><img id="tail-image" alt="选区末格" hidden></div><figcaption id="tail-caption">末格</figcaption></figure>
           <figure><div class="thumb"><img id="head-image" alt="选区首格" hidden></div><figcaption id="head-caption">首格</figcaption></figure>
         </div>
         <div class="button-row"><button id="measure" type="button" disabled>测量接缝</button><button id="preview" type="button" class="accent" disabled>生成预演</button><button id="save" type="button" disabled>保存新稿</button></div>
         <table aria-label="接缝读数"><thead><tr><th>接点差异</th><th>处理前</th><th>处理后</th></tr></thead><tbody id="metrics"></tbody></table>
+      </section>
+      <section class="panel align-panel" aria-labelledby="align-title">
+        <div class="section-head">
+          <h2 id="align-title">对齐取证 · 灯亮与敲击配对</h2>
+          <span id="align-note" class="muted">点画格条里的灯亮格，再点波形上对应的敲击点，组成证据后推算偏移</span>
+        </div>
+        <div class="align-layout">
+          <div class="cue-frames">
+            <div class="cue-head"><h3>源画格条 · 点选“看见灯亮”的画格</h3><span id="cue-frame-readout" class="muted">未选择画格</span></div>
+            <div id="frame-strip" class="frame-strip" aria-label="来源画格条，点击选择灯亮画格"></div>
+          </div>
+          <div class="cue-wave-block">
+            <div class="cue-head"><h3>源拾音波形 · 点选“听见敲击”的样本</h3><span id="cue-wave-readout" class="muted"></span></div>
+            <canvas id="cue-wave" width="900" height="170" aria-label="双声道源波形，点击选择敲击样本"></canvas>
+            <div class="cue-legend" aria-hidden="true">
+              <span><i class="dot dot-knock"></i>双侧敲击</span>
+              <span><i class="dot dot-spike"></i>右声道单边尖峰</span>
+              <span><i class="dot dot-mark"></i>已配对证据</span>
+            </div>
+            <div class="cue-actions">
+              <button id="align-run" type="button" class="accent" disabled>推算拾音偏移</button>
+              <button id="align-auto" type="button">自动拾取证据</button>
+              <button id="align-clear" type="button">清空配对</button>
+              <span id="align-status" class="align-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+        <div class="mark-block">
+          <div class="cue-head"><h3>证据配对 <span id="mark-count" class="mark-count">0</span> 组</h3></div>
+          <div class="table-scroll">
+            <table class="mark-table">
+              <thead><tr><th>#</th><th>灯亮画格</th><th>敲击样本</th><th>声道线索</th><th>零偏移投票</th><th></th></tr></thead>
+              <tbody id="mark-rows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="align-result" class="align-result" hidden>
+          <div id="align-summary" class="align-summary"></div>
+          <div class="table-scroll">
+            <table class="candidate-table">
+              <thead><tr><th>偏移候选</th><th>支持证据</th><th>残差 RMS</th><th>歧义来源</th><th>当前选区覆盖</th><th>操作</th></tr></thead>
+              <tbody id="offset-candidates"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
       <section class="panel scan-panel" aria-labelledby="scan-title">
         <div class="section-head"><h2 id="scan-title">候选搜索</h2><span id="scan-note" class="muted"></span></div>
