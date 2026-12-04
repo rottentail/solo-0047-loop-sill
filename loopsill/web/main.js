@@ -183,7 +183,10 @@ $('#scan').addEventListener('submit', event => {
       await measureSource(path, selection);
       notice('已采用候选区间');
     }));
-    notice('已按接点差异排列等长候选');
+    const tradeoffCount = (result.tradeoffs || result.alternatives || []).length;
+    notice(tradeoffCount
+      ? `已按${data.get('focus') === 'picture' ? '画面' : data.get('focus') === 'sound' ? '拾音' : '综合'}分数排列等长候选，并带回 ${tradeoffCount} 项去重后的代表性取舍`
+      : '已按接点差异排列等长候选');
   });
 });
 playerEvents(notice);

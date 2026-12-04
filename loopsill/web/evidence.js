@@ -44,15 +44,63 @@ export function showSourceFrames(id, choice, maxFrame) {
 
 export function showCandidates(result, apply) {
   candidates.replaceChildren();
+  const tradeoffBody = document.querySelector('#tradeoffs');
+  const tradeoffNote = document.querySelector('#tradeoff-note');
+  if (tradeoffBody) tradeoffBody.replaceChildren();
+  if (tradeoffNote) tradeoffNote.textContent = '';
   document.querySelector('#scan-note').textContent = result ? `${result.eligible} 组可用 · ${result.omitted} 组越界` : '';
-  result?.rows.forEach(item => {
+  if (!result) return;
+
+  const soundCost = item => item.sound_cost ?? Math.max(
+    ...item.evidence.channels.map(channel => (channel.jump + channel.window_rms) / 2));
+
+  result.rows.forEach(item => {
     const row = candidates.insertRow();
     const {start, end} = item.selection;
-    for (const data of [`[${start}, ${end})`, item.delta > 0 ? `+${item.delta}` : item.delta, percent(item.evidence.luma), percent(item.cost)]) {
+    for (const data of [`[${start}, ${end})`, item.delta > 0 ? `+${item.delta}` : item.delta,
+        percent(item.evidence.luma), percent(soundCost(item)), percent(item.cost)]) {
       row.insertCell().textContent = data;
     }
     const button = document.createElement('button');
     button.type = 'button';
+    button.textContent = '采用';
+    button.addEventListener('click', () => apply(item.selection));
+    row.insertCell().append(button);
+  });
+
+  const tradeoffs = result.tradeoffs || result.alternatives || result.representatives || [];
+  if (tradeoffNote) tradeoffNote.textContent = tradeoffs.length ? `${tradeoffs.length} 项代表` : '';
+  if (!tradeoffBody) return;
+  tradeoffs.forEach(item => {
+    const row = tradeoffBody.insertRow();
+    row.classList.add('tradeoff-row', `tradeoff-${item.role || 'alternative'}`);
+    const badgeCell = row.insertCell();
+    const badge = document.createElement('span');
+    badge.className = `role-badge role-${item.role || 'alternative'}`;
+    badge.textContent = item.role_label || item.role || '取舍';
+    badge.title = item.headline || '';
+    badgeCell.append(badge);
+    const headline = document.createElement('span');
+    headline.className = 'tradeoff-headline';
+    headline.textContent = item.headline || '';
+    badgeCell.append(headline);
+
+    const {start, end} = item.selection;
+    row.insertCell().textContent = `[${start}, ${end})`;
+    row.insertCell().textContent = item.delta > 0 ? `+${item.delta}` : String(item.delta);
+    row.insertCell().textContent = percent(item.picture_cost ?? item.evidence.luma);
+    row.insertCell().textContent = percent(item.sound_cost ?? soundCost(item));
+
+    const sacrificeCell = row.insertCell();
+    const sacrifice = document.createElement('span');
+    sacrifice.className = `sacrifice-tag sacrifice-${item.sacrifice || 'balanced'}`;
+    sacrifice.textContent = item.sacrifice_label || item.sacrifice || '—';
+    sacrifice.title = item.headline || '';
+    sacrificeCell.append(sacrifice);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'accent';
     button.textContent = '采用';
     button.addEventListener('click', () => apply(item.selection));
     row.insertCell().append(button);

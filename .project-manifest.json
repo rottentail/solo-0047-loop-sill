@@ -171,6 +171,26 @@
       ]
     },
     {
+      "id": "tradeoff",
+      "name": "带回少量去重的声画取舍代表",
+      "entry": "POST /api/captures/{id}/scan",
+      "success": "原前八排序不变，另回至多五项互不雷同的取舍，画面最佳与拾音最佳各占一项并标明牺牲维度，采用后选区合法",
+      "failure": "非法优先项或半径拒绝，越界候选不进入任何结果",
+      "verification": "python3 -m loopsill walkthrough tradeoff",
+      "steps": [
+        "等长邻域枚举与双媒体覆盖校验",
+        "帕累托锚点、近邻去重与牺牲标注",
+        "采用取舍项后的测量与保存合法性"
+      ],
+      "module_ids": [
+        "search",
+        "workbench",
+        "selection",
+        "metrics",
+        "store"
+      ]
+    },
+    {
       "id": "save",
       "name": "保存接缝稿",
       "entry": "POST /api/captures/{id}/drafts",

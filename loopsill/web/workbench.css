@@ -72,6 +72,20 @@ th { color: var(--muted); font-weight: 500; }
 .table-scroll { overflow-x: auto; }
 .scan-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
 .scan-controls input { width: 76px; }
+.tradeoff-block { margin: 12px 0 14px; padding: 10px 12px 4px; border: 1px solid var(--line); border-radius: 8px; background: #151f26; }
+.tradeoff-block .section-head { margin-bottom: 4px; }
+.tradeoff-table td { vertical-align: middle; }
+.tradeoff-row:hover { background: rgba(255, 255, 255, .03); }
+.role-badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 650; margin-right: 8px; white-space: nowrap; }
+.role-picture { color: #1e130d; background: var(--signal); }
+.role-sound { color: #0c1a16; background: var(--trace); }
+.role-balanced { color: #e7eef0; background: var(--raised); border: 1px solid var(--line); }
+.role-alternative { color: var(--muted); background: transparent; border: 1px dashed var(--line); }
+.tradeoff-headline { color: var(--muted); font-size: 12px; }
+.sacrifice-tag { display: inline-block; padding: 2px 9px; border-radius: 4px; font-size: 12px; white-space: nowrap; }
+.sacrifice-picture { color: #ffd9c2; background: rgba(255, 187, 121, .15); border: 1px solid rgba(255, 187, 121, .42); }
+.sacrifice-sound { color: #cdeee4; background: rgba(130, 208, 190, .13); border: 1px solid rgba(130, 208, 190, .42); }
+.sacrifice-balanced { color: var(--muted); background: var(--raised); border: 1px solid var(--line); }
 .history { list-style: none; padding: 0; margin: 0; }
 .history li { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; }
 .history a { color: var(--trace); }

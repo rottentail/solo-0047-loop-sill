@@ -10,7 +10,7 @@
 <body>
   <header class="masthead">
     <div class="brand"><span class="brand-mark" aria-hidden="true"></span><h1>环映台</h1><span class="subtitle">放映接缝工作台</span></div>
-    <div class="demo-actions"><button type="button" data-demo="pendulum">载入青幕摆灯</button><button type="button" data-demo="counterbeat">载入双节拍幕</button></div>
+    <div class="demo-actions"><button type="button" data-demo="pendulum">载入青幕摆灯</button><button type="button" data-demo="counterbeat">载入双节拍幕</button><button type="button" data-demo="tradeoff">载入声画取舍对照</button></div>
   </header>
   <main>
     <div class="source-bar panel">
@@ -57,7 +57,11 @@
       <section class="panel scan-panel" aria-labelledby="scan-title">
         <div class="section-head"><h2 id="scan-title">候选搜索</h2><span id="scan-note" class="muted"></span></div>
         <form id="scan" class="scan-controls"><label>邻域半径<input name="radius" type="number" min="1" max="24" value="8" required></label><label>优先项<select name="focus"><option value="balanced">均衡</option><option value="picture">画面</option><option value="sound">拾音</option></select></label><button id="scan-run" type="submit" disabled>搜索等长区间</button></form>
-        <div class="table-scroll"><table><thead><tr><th>选区</th><th>移动格数</th><th>亮度差</th><th>总分</th><th>操作</th></tr></thead><tbody id="candidates"></tbody></table></div>
+        <div class="tradeoff-block">
+          <div class="section-head"><h3>代表性取舍 <span class="muted">（少量互不雷同，逐项标明牺牲）</span></h3><span id="tradeoff-note" class="muted"></span></div>
+          <div class="table-scroll"><table class="tradeoff-table"><thead><tr><th>取舍代表</th><th>选区</th><th>移动格数</th><th>亮度差</th><th>拾音差</th><th>牺牲项</th><th>操作</th></tr></thead><tbody id="tradeoffs"></tbody></table></div>
+        </div>
+        <div class="table-scroll"><table><thead><tr><th>选区</th><th>移动格数</th><th>亮度差</th><th>拾音差</th><th>综合总分</th><th>操作</th></tr></thead><tbody id="candidates"></tbody></table></div>
       </section>
       <section class="panel history-panel" aria-labelledby="history-title">
         <div class="section-head"><h2 id="history-title">接缝稿与交付</h2></div>

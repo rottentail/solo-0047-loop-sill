@@ -7,7 +7,7 @@ import struct
 import wave
 
 from .clock import Clock
-from .demos import demo_capture
+from .demos import (TRADEOFF_PIC_DELTA, TRADEOFF_SOUND_DELTA, demo_capture)
 from .errors import MediaError
 from .handoff import PICTURE, archive
 from .offline import open_handoff, rehearse
@@ -56,6 +56,69 @@ def search(app, _root, item):
     require(all(row['selection']['end'] - row['selection']['start'] == 56 for row in rows), '搜索须保持原跨度')
     require(sorted(row['cost'] for row in rows) == [row['cost'] for row in rows], '搜索结果按差异排序')
     return dict(eligible=result['eligible'], omitted=result['omitted'], best=rows[0])
+
+
+def tradeoff(app, _root, _item):
+    demo = app.demo('tradeoff')
+    key, case = demo['id'], dict(demo['suggested'])
+    # 界面默认半径 8 即可同时覆盖两个种植极端；半径 24 覆盖全部 49 个平移。
+    default = app.scan(key, case, 8, 'balanced')
+    wide = app.scan(key, case, 24, 'balanced')
+    require(default['eligible'] == 17 and default['omitted'] == 0, '取舍对照默认邻域须全部合法')
+    require(wide['eligible'] == 49 and wide['omitted'] == 0, '取舍对照满半径须全部合法')
+
+    def verify(result):
+        rows = result['rows']
+        require(len(rows) <= 8 and [r['cost'] for r in rows] == sorted(r['cost'] for r in rows),
+                '原有排序契约不得改变')
+        require(all(r['selection']['end'] - r['selection']['start'] ==
+                    case['end'] - case['start'] for r in rows), '搜索须保持原跨度')
+        choices = result['tradeoffs']
+        require(2 <= len(choices) <= 5, f'取舍项须少量，实际 {len(choices)}')
+        deltas = [item['delta'] for item in choices]
+        require(TRADEOFF_PIC_DELTA in deltas and TRADEOFF_SOUND_DELTA in deltas,
+                f'代表性取舍须同时带回画面最佳 {TRADEOFF_PIC_DELTA} 与拾音最佳 '
+                f'{TRADEOFF_SOUND_DELTA}，实际 {deltas}')
+        pic = next(item for item in choices if item['delta'] == TRADEOFF_PIC_DELTA)
+        sound = next(item for item in choices if item['delta'] == TRADEOFF_SOUND_DELTA)
+        require(pic['sacrifice'] == 'sound' and pic['sacrifice_label'] == '拾音',
+                '画面最佳项须标明牺牲拾音')
+        require(sound['sacrifice'] == 'picture' and sound['sacrifice_label'] == '画面',
+                '拾音最佳项须标明牺牲画面')
+        # 近邻簇不得在取舍列表里重复占位：两个锚点的直接近邻至多以折中身份出现一次。
+        require(len({item['delta'] for item in choices}) == len(choices), '取舍项不得重复')
+        for item in choices:
+            app.measure(key, item['selection'])  # 采用后的选区必须可测量、可预演
+        return choices
+
+    for focus in ('balanced', 'picture', 'sound'):
+        verify(app.scan(key, case, 8, focus))
+    choices = verify(wide)
+    rejects(lambda: app.scan(key, case, 8, 'video'), 400)
+    rejects(lambda: app.scan(key, case, 25, 'balanced'), 400)
+
+    # 综合排序的前八被画面侧近邻占满时，拾音最佳仍须出现在取舍组里。
+    require(all(row['delta'] != TRADEOFF_SOUND_DELTA for row in default['rows']),
+            '该素材的综合前八应呈现近邻挤位，以印证取舍组的必要性')
+    # 三个旧优先项保持原加权排序且首个候选都可直接采用；纯维度最佳由取舍组保证。
+    for focus in ('balanced', 'picture', 'sound'):
+        top = app.scan(key, case, 8, focus)['rows'][0]
+        app.measure(key, top['selection'])
+        require(top['selection']['end'] - top['selection']['start'] == case['end'] - case['start'],
+                f'{focus} 旧优先项须返回等长合法候选')
+
+    # 逐个采用取舍项并保存，稿号冲突机制下选区始终合法。
+    first = app.save(key, next(item for item in choices if item['delta'] == TRADEOFF_PIC_DELTA)['selection'], 0)
+    second = app.save(key, next(item for item in choices if item['delta'] == TRADEOFF_SOUND_DELTA)['selection'],
+                      first['revision'])
+    require(app.store.draft(key, first['revision'])['start'] == case['start'] + TRADEOFF_PIC_DELTA,
+            '采用画面取舍后保存的选区须为对应合法平移')
+    require(app.store.draft(key, second['revision'])['start'] == case['start'] + TRADEOFF_SOUND_DELTA,
+            '采用拾音取舍后保存的选区须为对应合法平移')
+    return dict(eligible=wide['eligible'], tradeoffs=[
+        dict(delta=item['delta'], role=item['role'], sacrifice=item['sacrifice'],
+             headline=item['headline'], picture=item['picture_cost'], sound=item['sound_cost'])
+        for item in choices])
 
 
 def save(app, _root, item):
@@ -154,8 +217,9 @@ def rehearsal(app, root, item):
     return data
 
 
-FLOWS = dict(ingest=ingest, measure=measurement, scan=search, save=save, inspect=inspect,
-             preview=preview, freeze=freeze, download=download, verify=verify, rehearse=rehearsal)
+FLOWS = dict(ingest=ingest, measure=measurement, scan=search, tradeoff=tradeoff, save=save,
+             inspect=inspect, preview=preview, freeze=freeze, download=download,
+             verify=verify, rehearse=rehearsal)
 
 
 def exercise(name):
