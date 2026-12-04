@@ -49,6 +49,10 @@
     {
       "workflow_id": "rehearse",
       "command": "python3 -m loopsill walkthrough rehearse"
+    },
+    {
+      "workflow_id": "phase-verification",
+      "command": "python3 tests/run_phase_checks.py"
     }
   ]
 }
