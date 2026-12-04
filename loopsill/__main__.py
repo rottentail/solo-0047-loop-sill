@@ -5,7 +5,7 @@ import sys
 from .demos import DEMO_LABELS
 from .errors import MediaError
 from .identity import json_bytes
-from .offline import export_demo, open_handoff, rehearse
+from .offline import compare_recording, capture_recordings, export_demo, open_handoff, rehearse
 from .server import serve
 
 
@@ -24,6 +24,12 @@ def main():
     repeat.add_argument('bundle', type=Path)
     repeat.add_argument('output', type=Path)
     repeat.add_argument('--turns', required=True, type=int)
+    sample = commands.add_parser('sample', help='从环带生成接收工位的回录样例')
+    sample.add_argument('bundle', type=Path)
+    sample.add_argument('output', type=Path)
+    compare = commands.add_parser('compare', help='把一份回录与环带逐格对照')
+    compare.add_argument('bundle', type=Path)
+    compare.add_argument('directory', type=Path)
     walkthrough = commands.add_parser('walkthrough', help='用合成素材演练一个生产流程')
     from .walkthrough import FLOWS, exercise
     walkthrough.add_argument('workflow', choices=FLOWS)
@@ -40,6 +46,10 @@ def main():
             report, _, _ = open_handoff(args.bundle)
         elif args.action == 'rehearse':
             report = rehearse(args.bundle, args.output, args.turns)
+        elif args.action == 'sample':
+            report = capture_recordings(args.bundle, args.output)
+        elif args.action == 'compare':
+            report = compare_recording(args.bundle, args.directory)
         else:
             report = exercise(args.workflow)
         print(json_bytes(report).decode('utf-8'))

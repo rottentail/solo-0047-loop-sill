@@ -10,7 +10,8 @@ from .clock import Clock
 from .demos import demo_capture
 from .errors import MediaError
 from .handoff import PICTURE, archive
-from .offline import open_handoff, rehearse
+from .identity import json_loads
+from .offline import capture_recordings, open_handoff, rehearse
 from .server import ProjectionServer
 from .verify import read_members
 from .workbench import Workbench
@@ -154,8 +155,42 @@ def rehearsal(app, root, item):
     return data
 
 
+def receipt(app, root, item):
+    from .receipt import analyse
+    from .recordings import SCENARIOS, SCENARIO_LABELS
+
+    path, _ = capture_bundle(app, root, item)
+    samples = Path(root) / 'samples'
+    index = capture_recordings(path, samples)
+    require(len(index['scenarios']) == 3, '须生成三种回录样例')
+    reports = {}
+    for scenario in SCENARIOS:
+        report = analyse(path, samples / scenario.kind)
+        truth = json_loads((samples / scenario.kind / 'truth.json').read_bytes())
+        require(report['intervals']['idle']['frames'][1] == truth['leader'], '须定位到相同的空闲段')
+        require(report['verdict'] != 'clean' or scenario.kind == 'skipped-turn', '可观察事件须被定位')
+        reports[scenario.kind] = report
+    drift = reports['drift']
+    require([event['kind'] for event in drift['events']] == ['repeat'] * len(drift['events']),
+            '跑相位应表现为同格重复而非漏格')
+    dropped = reports['dropped-frame']['events']
+    require(len(dropped) == 1 and dropped[0]['delta'] == 2, '少录一格应只出现一次两格前移')
+    skipped = reports['skipped-turn']
+    require(not skipped['events'] and skipped['verdict'] == 'clean', '整圈跳过不留下内容痕迹')
+    require(skipped['ambiguity']['whole_turn']['status'] == 'unresolved', '整圈歧义须标为未决')
+    texture = drift['ambiguity']['repeated_texture']
+    require(texture['texture']['picture'] is not None, '演示画面自身有 29 格重复纹理，须能测出')
+    rejects(lambda: analyse(path, samples / 'drift' / 'missing'), 404)
+    return dict(scenarios=list(SCENARIO_LABELS), idle_frames=drift['intervals']['idle']['frames'],
+                events={kind: [(event['kind'], event['at'], event['delta']) for event in report['events']]
+                        for kind, report in reports.items()},
+                whole_turn=skipped['ambiguity']['whole_turn']['status'],
+                texture=texture['texture'])
+
+
 FLOWS = dict(ingest=ingest, measure=measurement, scan=search, save=save, inspect=inspect,
-             preview=preview, freeze=freeze, download=download, verify=verify, rehearse=rehearsal)
+             preview=preview, freeze=freeze, download=download, verify=verify, rehearse=rehearsal,
+             receipt=receipt)
 
 
 def exercise(name):

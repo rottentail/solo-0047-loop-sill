@@ -110,6 +110,16 @@
       "id": "repetition",
       "path": "loopsill/repetition.py",
       "responsibility": "估算输出限制并计算多圈的绝对样本边界"
+    },
+    {
+      "id": "recordings",
+      "path": "loopsill/recordings.py",
+      "responsibility": "从已核验环带合成接收工位的三种回录样例与录制记录"
+    },
+    {
+      "id": "receipt",
+      "path": "loopsill/receipt.py",
+      "responsibility": "逐格对照回录与环带，定位空闲、跑相位与漏格并标注整圈歧义"
     }
   ],
   "workflows": [
@@ -299,6 +309,28 @@
         "clock",
         "sound",
         "handoff"
+      ]
+    },
+    {
+      "id": "receipt",
+      "name": "接收工位回录对照",
+      "entry": "python3 -m loopsill sample BUNDLE DIR · python3 -m loopsill compare BUNDLE DIR",
+      "success": "生成三种回录样例，并给出空闲、事件与整圈歧义的可定位区间",
+      "failure": "回录目录缺失、格式或尺寸不符时拒绝，不产生部分结论",
+      "verification": "python3 -m loopsill walkthrough receipt",
+      "steps": [
+        "回录与环带的逐格相位对照",
+        "生成三种回录样例，并给出空闲、事件与整圈歧义的可定位区间"
+      ],
+      "module_ids": [
+        "offline",
+        "recordings",
+        "receipt",
+        "handoff",
+        "y4m",
+        "pcm",
+        "clock",
+        "metrics"
       ]
     }
   ],

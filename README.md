@@ -22,6 +22,16 @@ python3 -m loopsill rehearse ./loop-example.zip ./rehearsal --turns 9
 
 `demo` 创建可上传的 `capture.y4m`、`capture.wav` 和建议选区。`verify` 输出核验后的清单。`rehearse` 创建画面 `rehearsal.y4m`、拾音 `rehearsal.wav` 与每圈样本边界 `rehearsal.json`。生成目录须不存在。输入上限、选区、交叠和时钟规则见项目规格。
 
+`sample` 从已核验环带生成三种接收工位回录样例，每种一个目录，含 `recording.y4m`、`recording.wav`、只记起止时刻的 `log.json`，以及仅供演练核对的 `truth.json`：
+
+| 目录 | 事实 |
+| --- | --- |
+| `drift` | 设备时钟略快，同一条缝上偶尔重复一格，内容相位缓慢前移。 |
+| `dropped-frame` | 设备漏写一格画面与该格拾音，其后相位永久前移一格。 |
+| `skipped-turn` | 放映机跳过整整一圈，回录在内容上与正常播放相同。 |
+
+`compare` 逐格对照回录与环带，输出空闲段、内容段、收尾段的帧与样本区间，可定位的重复/漏格事件，以及两处歧义：整圈位移在无逐格外部时间证据时永远未决；画面或拾音存在近似重复纹理时，并列的对应格单独标为未决，不参与相位判断。
+
 `python3 -m loopsill walkthrough preview` 运行一次用完即清理的生产演练。其他演练名为 `ingest`、`measure`、`scan`、`save`、`inspect`、`freeze`、`download`、`verify` 和 `rehearse`。
 
 ## 接口

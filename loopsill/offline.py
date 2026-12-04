@@ -49,3 +49,15 @@ def export_demo(directory, kind):
         rmtree(root)
         raise
     return selection
+
+
+def capture_recordings(bundle, output):
+    from .recordings import write_recordings
+
+    return write_recordings(bundle, output)
+
+
+def compare_recording(bundle, directory):
+    from .receipt import analyse
+
+    return analyse(bundle, directory)
