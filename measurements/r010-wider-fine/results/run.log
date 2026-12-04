@@ -1,0 +1,264 @@
+[stage] timing ...
+[stage] http ...
+127.0.0.1 - - [04/Dec/2026 13:15:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:39] "GET /static/main.js HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:39] "GET /api/captures HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:39] "POST /api/demos/pendulum HTTP/1.1" 201 -
+127.0.0.1 - - [04/Dec/2026 13:15:39] "POST /api/demos/counterbeat HTTP/1.1" 201 -
+127.0.0.1 - - [04/Dec/2026 13:15:39] "GET /api/captures HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:39] "GET /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035 HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:39] "GET /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:39] "POST /api/captures?label=split-priority HTTP/1.1" 201 -
+127.0.0.1 - - [04/Dec/2026 13:15:39] "POST /api/captures?label=tie-grid HTTP/1.1" 201 -
+127.0.0.1 - - [04/Dec/2026 13:15:39] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:39] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:40] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/8e97c06bc8f6b260f8e07434d7fc18d4d8e233b6a18cc4c3f9aa1c89549ae53e/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:41] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/7f05135b72db23949a695c55a0a4ccc15c27ad5d5f9818c610bac1c172412914/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:42] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:43] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:43] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:43] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:43] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:43] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:43] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:43] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:43] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:43] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:43] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:43] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:43] "POST /api/captures/f60277d7d29e9eb89561c02959d2d8026a48d3837091fd30ca8af210ee1e93dd/scan HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 13:15:43] "POST /api/captures/1bc9cb97190ea5c843296e73d09011654d6258d90de639b10a3f218396eed035/scan HTTP/1.1" 400 -
+
+=== 核对 ===
+  pendulum/suggested 重复枚举一致: True
+  pendulum/suggested 双引擎逐位一致: True
+  counterbeat/suggested 重复枚举一致: True
+  counterbeat/suggested 双引擎逐位一致: True
+  counterbeat/walk-0-56 重复枚举一致: True
+  counterbeat/walk-0-56 双引擎逐位一致: True
+  split-priority/base 重复枚举一致: True
+  split-priority/base 双引擎逐位一致: True
+  tie-grid/base-24-72 重复枚举一致: True
+  tie-grid/base-24-72 双引擎逐位一致: True
+  tie-grid/base-25-73 重复枚举一致: True
+  tie-grid/base-25-73 双引擎逐位一致: True
+  split-priority 优先项分离: True (picture d=-18, sound d=22, R24: p=-18/s=22)
+  pendulum 自然分离: picture d=8 / sound d=9 / balanced d=9
+
+=== 全法律范围胜出者（R=full）===
+  pendulum/suggested eligible=20 range=[-6, 13] | balanced:d=9@[15, 72] | picture:d=8@[14, 71] | sound:d=9@[15, 72] | lumaMin d=-4(0.105162) audioMin d=9(0.041354)
+  counterbeat/suggested eligible=27 range=[-12, 14] | balanced:d=13@[25, 81] | picture:d=13@[25, 81] | sound:d=13@[25, 81] | lumaMin d=-5(0.075131) audioMin d=14(0.028570)
+  counterbeat/walk-0-56 eligible=27 range=[0, 26] | balanced:d=25@[25, 81] | picture:d=25@[25, 81] | sound:d=25@[25, 81] | lumaMin d=7(0.075131) audioMin d=26(0.028570)
+  split-priority/base eligible=133 range=[-60, 72] | balanced:d=-18@[42, 110] | picture:d=-18@[42, 110] | sound:d=22@[82, 150] | lumaMin d=-18(0.000000) audioMin d=22(0.002396)
+  tie-grid/base-24-72 eligible=49 range=[-24, 24] | balanced:d=-1@[23, 71] | picture:d=-1@[23, 71] | sound:d=-1@[23, 71] | lumaMin d=0(0.039216) audioMin d=-1(0.097161)
+  tie-grid/base-25-73 eligible=49 range=[-25, 23] | balanced:d=-2@[23, 71] | picture:d=-2@[23, 71] | sound:d=-2@[23, 71] | lumaMin d=-1(0.039216) audioMin d=0(0.097161)
+
+=== R 切点：split-priority 胜出 δ ===
+  R=   8: balanced=-5 picture=-5 sound=-5
+  R=  12: balanced=-5 picture=-5 sound=-5
+  R=  16: balanced=16 picture=16 sound=16
+  R=  24: balanced=-18 picture=-18 sound=22
+  R=  32: balanced=-18 picture=-18 sound=22
+  R=  48: balanced=-18 picture=-18 sound=22
+  R=  64: balanced=-18 picture=-18 sound=22
+  R=  96: balanced=-18 picture=-18 sound=22
+  R= 120: balanced=-18 picture=-18 sound=22
+  R=full: balanced=-18 picture=-18 sound=22
+
+=== HTTP scan 中位等待(ms) ===
+  pendulum           R8  balanced  med=  11.61 min=  11.48 winner=d8
+  pendulum           R8  picture   med=  11.68 min=  11.36 winner=d8
+  pendulum           R8  sound     med=  11.48 min=  10.76 winner=d8
+  pendulum           R24 balanced  med=  15.60 min=  14.92 winner=d9
+  pendulum           R24 picture   med=  15.63 min=  14.70 winner=d8
+  pendulum           R24 sound     med=  15.56 min=  14.83 winner=d9
+  counterbeat        R8  balanced  med=  14.25 min=  13.80 winner=d8
+  counterbeat        R8  picture   med=  14.41 min=  13.89 winner=d-5
+  counterbeat        R8  sound     med=  14.20 min=  13.98 winner=d8
+  counterbeat        R24 balanced  med=  22.47 min=  22.00 winner=d13
+  counterbeat        R24 picture   med=  22.35 min=  22.13 winner=d13
+  counterbeat        R24 sound     med=  22.10 min=  21.38 winner=d13
+  counterbeat-walk   R8  balanced  med=   7.95 min=   7.58 winner=d6
+  counterbeat-walk   R8  picture   med=   7.88 min=   7.86 winner=d7
+  counterbeat-walk   R8  sound     med=   7.83 min=   7.43 winner=d1
+  counterbeat-walk   R24 balanced  med=  21.10 min=  20.56 winner=d24
+  counterbeat-walk   R24 picture   med=  20.58 min=  20.45 winner=d24
+  counterbeat-walk   R24 sound     med=  20.95 min=  20.12 winner=d24
+  split-priority     R8  balanced  med=  12.43 min=  12.32 winner=d-5
+  split-priority     R8  picture   med=  12.09 min=  11.68 winner=d-5
+  split-priority     R8  sound     med=  11.99 min=  11.80 winner=d-5
+  split-priority     R24 balanced  med=  34.88 min=  33.58 winner=d-18
+  split-priority     R24 picture   med=  34.58 min=  33.34 winner=d-18
+  split-priority     R24 sound     med=  34.16 min=  34.04 winner=d22
+  tie-grid           R8  balanced  med=  12.56 min=  12.03 winner=d-1
+  tie-grid           R8  picture   med=  12.01 min=  11.37 winner=d-1
+  tie-grid           R8  sound     med=  21.26 min=  14.62 winner=d-1
+  tie-grid           R24 balanced  med=  34.33 min=  33.39 winner=d-1
+  tie-grid           R24 picture   med=  34.44 min=  33.49 winner=d-1
+  tie-grid           R24 sound     med=  33.43 min=  33.11 winner=d-1
+  R25 拒绝: status=400
+
+RESULT: ALL CHECKS PASSED

@@ -1,0 +1,568 @@
+{
+ "chain": [
+  {
+   "step": "GET /",
+   "status": 200,
+   "ms": 1.04884197935462
+  },
+  {
+   "step": "GET /static/main.js",
+   "status": 200,
+   "ms": 2.1657689940184355
+  },
+  {
+   "step": "GET /api/captures",
+   "status": 200,
+   "ms": 0.7760489825159311
+  },
+  {
+   "step": "POST /api/demos/pendulum",
+   "status": 201,
+   "ms": 210.4080591816455
+  },
+  {
+   "step": "POST /api/demos/counterbeat",
+   "status": 201,
+   "ms": 267.7485521417111
+  },
+  {
+   "step": "GET /api/captures(注册后)",
+   "status": 200,
+   "ms": 1.7322639469057322
+  },
+  {
+   "step": "GET /api/captures/{id} pendulum",
+   "status": 200,
+   "ms": 1.013175817206502
+  },
+  {
+   "step": "GET /api/captures/{id} counterbeat",
+   "status": 200,
+   "ms": 0.9458421263843775
+  },
+  {
+   "step": "POST /api/captures split-priority",
+   "status": 201,
+   "ms": 31.04514186270535
+  }
+ ],
+ "scan": [
+  {
+   "material": "pendulum",
+   "radius": 8,
+   "focus": "balanced",
+   "eligible": 15,
+   "omitted": 2,
+   "winner_delta": 8,
+   "winner_selection": {
+    "end": 71,
+    "offset": 0,
+    "overlap": 5,
+    "start": 14
+   },
+   "ms_min": 11.482516070827842,
+   "ms_median": 11.610057903453708,
+   "ms_max": 11.621433775871992
+  },
+  {
+   "material": "pendulum",
+   "radius": 8,
+   "focus": "picture",
+   "eligible": 15,
+   "omitted": 2,
+   "winner_delta": 8,
+   "winner_selection": {
+    "end": 71,
+    "offset": 0,
+    "overlap": 5,
+    "start": 14
+   },
+   "ms_min": 11.359263909980655,
+   "ms_median": 11.677099857479334,
+   "ms_max": 12.01672782190144
+  },
+  {
+   "material": "pendulum",
+   "radius": 8,
+   "focus": "sound",
+   "eligible": 15,
+   "omitted": 2,
+   "winner_delta": 8,
+   "winner_selection": {
+    "end": 71,
+    "offset": 0,
+    "overlap": 5,
+    "start": 14
+   },
+   "ms_min": 10.764884063974023,
+   "ms_median": 11.483973823487759,
+   "ms_max": 11.818852042779326
+  },
+  {
+   "material": "pendulum",
+   "radius": 24,
+   "focus": "balanced",
+   "eligible": 20,
+   "omitted": 29,
+   "winner_delta": 9,
+   "winner_selection": {
+    "end": 72,
+    "offset": 0,
+    "overlap": 5,
+    "start": 15
+   },
+   "ms_min": 14.919294975697994,
+   "ms_median": 15.60092600993812,
+   "ms_max": 16.02576207369566
+  },
+  {
+   "material": "pendulum",
+   "radius": 24,
+   "focus": "picture",
+   "eligible": 20,
+   "omitted": 29,
+   "winner_delta": 8,
+   "winner_selection": {
+    "end": 71,
+    "offset": 0,
+    "overlap": 5,
+    "start": 14
+   },
+   "ms_min": 14.699626015499234,
+   "ms_median": 15.634759096428752,
+   "ms_max": 15.783468959853053
+  },
+  {
+   "material": "pendulum",
+   "radius": 24,
+   "focus": "sound",
+   "eligible": 20,
+   "omitted": 29,
+   "winner_delta": 9,
+   "winner_selection": {
+    "end": 72,
+    "offset": 0,
+    "overlap": 5,
+    "start": 15
+   },
+   "ms_min": 14.827960170805454,
+   "ms_median": 15.564050991088152,
+   "ms_max": 15.745677053928375
+  },
+  {
+   "material": "counterbeat",
+   "radius": 8,
+   "focus": "balanced",
+   "eligible": 17,
+   "omitted": 0,
+   "winner_delta": 8,
+   "winner_selection": {
+    "end": 76,
+    "offset": 937,
+    "overlap": 6,
+    "start": 20
+   },
+   "ms_min": 13.804577058181167,
+   "ms_median": 14.254122972488403,
+   "ms_max": 14.701501931995153
+  },
+  {
+   "material": "counterbeat",
+   "radius": 8,
+   "focus": "picture",
+   "eligible": 17,
+   "omitted": 0,
+   "winner_delta": -5,
+   "winner_selection": {
+    "end": 63,
+    "offset": 937,
+    "overlap": 6,
+    "start": 7
+   },
+   "ms_min": 13.88732809573412,
+   "ms_median": 14.40745685249567,
+   "ms_max": 14.997253892943263
+  },
+  {
+   "material": "counterbeat",
+   "radius": 8,
+   "focus": "sound",
+   "eligible": 17,
+   "omitted": 0,
+   "winner_delta": 8,
+   "winner_selection": {
+    "end": 76,
+    "offset": 937,
+    "overlap": 6,
+    "start": 20
+   },
+   "ms_min": 13.977162074297667,
+   "ms_median": 14.197371900081635,
+   "ms_max": 15.23813116364181
+  },
+  {
+   "material": "counterbeat",
+   "radius": 24,
+   "focus": "balanced",
+   "eligible": 27,
+   "omitted": 22,
+   "winner_delta": 13,
+   "winner_selection": {
+    "end": 81,
+    "offset": 937,
+    "overlap": 6,
+    "start": 25
+   },
+   "ms_min": 21.996146999299526,
+   "ms_median": 22.471567848697305,
+   "ms_max": 23.237699875608087
+  },
+  {
+   "material": "counterbeat",
+   "radius": 24,
+   "focus": "picture",
+   "eligible": 27,
+   "omitted": 22,
+   "winner_delta": 13,
+   "winner_selection": {
+    "end": 81,
+    "offset": 937,
+    "overlap": 6,
+    "start": 25
+   },
+   "ms_min": 22.127856966108084,
+   "ms_median": 22.354775108397007,
+   "ms_max": 22.47965196147561
+  },
+  {
+   "material": "counterbeat",
+   "radius": 24,
+   "focus": "sound",
+   "eligible": 27,
+   "omitted": 22,
+   "winner_delta": 13,
+   "winner_selection": {
+    "end": 81,
+    "offset": 937,
+    "overlap": 6,
+    "start": 25
+   },
+   "ms_min": 21.38497610576451,
+   "ms_median": 22.104731993749738,
+   "ms_max": 23.026613984256983
+  },
+  {
+   "material": "counterbeat-walk",
+   "radius": 8,
+   "focus": "balanced",
+   "eligible": 9,
+   "omitted": 8,
+   "winner_delta": 6,
+   "winner_selection": {
+    "end": 62,
+    "offset": 937,
+    "overlap": 6,
+    "start": 6
+   },
+   "ms_min": 7.584981853142381,
+   "ms_median": 7.952985120937228,
+   "ms_max": 8.187778061255813
+  },
+  {
+   "material": "counterbeat-walk",
+   "radius": 8,
+   "focus": "picture",
+   "eligible": 9,
+   "omitted": 8,
+   "winner_delta": 7,
+   "winner_selection": {
+    "end": 63,
+    "offset": 937,
+    "overlap": 6,
+    "start": 7
+   },
+   "ms_min": 7.8567760065197945,
+   "ms_median": 7.88144301623106,
+   "ms_max": 8.142820093780756
+  },
+  {
+   "material": "counterbeat-walk",
+   "radius": 8,
+   "focus": "sound",
+   "eligible": 9,
+   "omitted": 8,
+   "winner_delta": 1,
+   "winner_selection": {
+    "end": 57,
+    "offset": 937,
+    "overlap": 6,
+    "start": 1
+   },
+   "ms_min": 7.4274379294365644,
+   "ms_median": 7.828650996088982,
+   "ms_max": 8.02740198560059
+  },
+  {
+   "material": "counterbeat-walk",
+   "radius": 24,
+   "focus": "balanced",
+   "eligible": 25,
+   "omitted": 24,
+   "winner_delta": 24,
+   "winner_selection": {
+    "end": 80,
+    "offset": 937,
+    "overlap": 6,
+    "start": 24
+   },
+   "ms_min": 20.559343975037336,
+   "ms_median": 21.0950979962945,
+   "ms_max": 21.28530782647431
+  },
+  {
+   "material": "counterbeat-walk",
+   "radius": 24,
+   "focus": "picture",
+   "eligible": 25,
+   "omitted": 24,
+   "winner_delta": 24,
+   "winner_selection": {
+    "end": 80,
+    "offset": 937,
+    "overlap": 6,
+    "start": 24
+   },
+   "ms_min": 20.446968032047153,
+   "ms_median": 20.579718984663486,
+   "ms_max": 21.360350074246526
+  },
+  {
+   "material": "counterbeat-walk",
+   "radius": 24,
+   "focus": "sound",
+   "eligible": 25,
+   "omitted": 24,
+   "winner_delta": 24,
+   "winner_selection": {
+    "end": 80,
+    "offset": 937,
+    "overlap": 6,
+    "start": 24
+   },
+   "ms_min": 20.119423046708107,
+   "ms_median": 20.95409599132836,
+   "ms_max": 21.321266889572144
+  },
+  {
+   "material": "split-priority",
+   "radius": 8,
+   "focus": "balanced",
+   "eligible": 17,
+   "omitted": 0,
+   "winner_delta": -5,
+   "winner_selection": {
+    "end": 123,
+    "offset": 0,
+    "overlap": 4,
+    "start": 55
+   },
+   "ms_min": 12.32169009745121,
+   "ms_median": 12.434482108801603,
+   "ms_max": 12.843901989981532
+  },
+  {
+   "material": "split-priority",
+   "radius": 8,
+   "focus": "picture",
+   "eligible": 17,
+   "omitted": 0,
+   "winner_delta": -5,
+   "winner_selection": {
+    "end": 123,
+    "offset": 0,
+    "overlap": 4,
+    "start": 55
+   },
+   "ms_min": 11.679308954626322,
+   "ms_median": 12.085521128028631,
+   "ms_max": 12.49819085933268
+  },
+  {
+   "material": "split-priority",
+   "radius": 8,
+   "focus": "sound",
+   "eligible": 17,
+   "omitted": 0,
+   "winner_delta": -5,
+   "winner_selection": {
+    "end": 123,
+    "offset": 0,
+    "overlap": 4,
+    "start": 55
+   },
+   "ms_min": 11.797850951552391,
+   "ms_median": 11.989061022177339,
+   "ms_max": 12.547149090096354
+  },
+  {
+   "material": "split-priority",
+   "radius": 24,
+   "focus": "balanced",
+   "eligible": 49,
+   "omitted": 0,
+   "winner_delta": -18,
+   "winner_selection": {
+    "end": 110,
+    "offset": 0,
+    "overlap": 4,
+    "start": 42
+   },
+   "ms_min": 33.584496937692165,
+   "ms_median": 34.88434199243784,
+   "ms_max": 36.706981947645545
+  },
+  {
+   "material": "split-priority",
+   "radius": 24,
+   "focus": "picture",
+   "eligible": 49,
+   "omitted": 0,
+   "winner_delta": -18,
+   "winner_selection": {
+    "end": 110,
+    "offset": 0,
+    "overlap": 4,
+    "start": 42
+   },
+   "ms_min": 33.339411951601505,
+   "ms_median": 34.5754639711231,
+   "ms_max": 35.12934409081936
+  },
+  {
+   "material": "split-priority",
+   "radius": 24,
+   "focus": "sound",
+   "eligible": 49,
+   "omitted": 0,
+   "winner_delta": 22,
+   "winner_selection": {
+    "end": 150,
+    "offset": 0,
+    "overlap": 4,
+    "start": 82
+   },
+   "ms_min": 34.04237609356642,
+   "ms_median": 34.16304406709969,
+   "ms_max": 34.96042499318719
+  },
+  {
+   "material": "tie-grid",
+   "radius": 8,
+   "focus": "balanced",
+   "eligible": 17,
+   "omitted": 0,
+   "winner_delta": -1,
+   "winner_selection": {
+    "end": 71,
+    "offset": 0,
+    "overlap": 4,
+    "start": 23
+   },
+   "ms_min": 12.033271137624979,
+   "ms_median": 12.557316105812788,
+   "ms_max": 12.74577691219747
+  },
+  {
+   "material": "tie-grid",
+   "radius": 8,
+   "focus": "picture",
+   "eligible": 17,
+   "omitted": 0,
+   "winner_delta": -1,
+   "winner_selection": {
+    "end": 71,
+    "offset": 0,
+    "overlap": 4,
+    "start": 23
+   },
+   "ms_min": 11.36730588041246,
+   "ms_median": 12.013894971460104,
+   "ms_max": 12.299939058721066
+  },
+  {
+   "material": "tie-grid",
+   "radius": 8,
+   "focus": "sound",
+   "eligible": 17,
+   "omitted": 0,
+   "winner_delta": -1,
+   "winner_selection": {
+    "end": 71,
+    "offset": 0,
+    "overlap": 4,
+    "start": 23
+   },
+   "ms_min": 14.622334158048034,
+   "ms_median": 21.263141185045242,
+   "ms_max": 24.140082066878676
+  },
+  {
+   "material": "tie-grid",
+   "radius": 24,
+   "focus": "balanced",
+   "eligible": 49,
+   "omitted": 0,
+   "winner_delta": -1,
+   "winner_selection": {
+    "end": 71,
+    "offset": 0,
+    "overlap": 4,
+    "start": 23
+   },
+   "ms_min": 33.389994874596596,
+   "ms_median": 34.32546183466911,
+   "ms_max": 38.49745588377118
+  },
+  {
+   "material": "tie-grid",
+   "radius": 24,
+   "focus": "picture",
+   "eligible": 49,
+   "omitted": 0,
+   "winner_delta": -1,
+   "winner_selection": {
+    "end": 71,
+    "offset": 0,
+    "overlap": 4,
+    "start": 23
+   },
+   "ms_min": 33.49232999607921,
+   "ms_median": 34.43650482222438,
+   "ms_max": 35.61888914555311
+  },
+  {
+   "material": "tie-grid",
+   "radius": 24,
+   "focus": "sound",
+   "eligible": 49,
+   "omitted": 0,
+   "winner_delta": -1,
+   "winner_selection": {
+    "end": 71,
+    "offset": 0,
+    "overlap": 4,
+    "start": 23
+   },
+   "ms_min": 33.10774313285947,
+   "ms_median": 33.42928714118898,
+   "ms_max": 34.28033599629998
+  }
+ ],
+ "cap_reject_R25": {
+  "status": 400,
+  "body": {
+   "error": "搜索半径须为 1 到 24 之间的整数"
+  },
+  "ms": 2.873482881113887
+ }
+}
