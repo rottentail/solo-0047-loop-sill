@@ -39,6 +39,7 @@
       </section>
       <section class="panel splice-panel" aria-labelledby="splice-title">
         <div class="section-head"><h2 id="splice-title">接缝选区</h2><span id="active-revision" class="muted"></span></div>
+        <div id="line-context" class="line-banner" hidden></div>
         <form id="selection">
           <fieldset id="selection-controls" disabled>
             <label>首格（含）<input name="start" type="number" min="0" step="1" value="0" required></label>
@@ -60,8 +61,14 @@
         <div class="table-scroll"><table><thead><tr><th>选区</th><th>移动格数</th><th>亮度差</th><th>总分</th><th>操作</th></tr></thead><tbody id="candidates"></tbody></table></div>
       </section>
       <section class="panel history-panel" aria-labelledby="history-title">
-        <div class="section-head"><h2 id="history-title">接缝稿与交付</h2></div>
-        <div id="history-empty" class="muted">保存接缝稿后即可封存。</div>
+        <div class="section-head"><h2 id="history-title">接缝稿与交付</h2><span class="muted">分支与来源可追溯</span></div>
+        <div class="freeze-bar">
+          <label for="freeze-pick">封存须明确挑一份
+            <select id="freeze-pick" aria-label="选择要封存的历史稿"></select>
+          </label>
+          <button id="freeze-pick-button" type="button" class="accent">封存所选稿</button>
+        </div>
+        <div id="history-empty" class="muted">保存接缝稿后即可封存；也可从任意旧稿开启试放分支。</div>
         <ul id="history" class="history"></ul>
       </section>
     </div>

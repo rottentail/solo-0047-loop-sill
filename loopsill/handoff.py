@@ -23,14 +23,20 @@ def archive(members):
     return output.getvalue()
 
 
-def make_handoff(capture, selection, revision, preview):
+def make_handoff(capture, selection, revision, preview, lineage=None):
     members = {PICTURE: encode_y4m(capture.video, preview.picture), SOUND: encode_wav(preview.audio)}
     manifest = dict(version=SCHEMA_VERSION, source=capture.facts(), selection=selection.record(),
                     revision=revision, output=preview.record(capture.video),
                     members={name: dict(sha256=digest(data), size=len(data)) for name, data in members.items()})
+    if lineage:
+        manifest['lineage'] = lineage
     manifest['id'] = identity(manifest)
     members[MANIFEST] = json_bytes(manifest)
     blob = archive(members)
-    return dict(id=manifest['id'], capture_id=capture.id, revision=revision,
-                frame_count=len(preview.picture), sample_count=preview.audio.frames,
-                bytes=len(blob), sha256=digest(blob)), blob
+    summary = dict(id=manifest['id'], capture_id=capture.id, revision=revision,
+                   frame_count=len(preview.picture), sample_count=preview.audio.frames,
+                   bytes=len(blob), sha256=digest(blob))
+    if lineage:
+        summary.update(branch=lineage.get('branch'), branch_label=lineage.get('branch_label'),
+                       kind=lineage.get('kind'), lineage=lineage)
+    return summary, blob

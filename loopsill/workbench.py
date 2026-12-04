@@ -1,4 +1,5 @@
 from functools import lru_cache
+import re
 
 from .demos import DEMO_LABELS, demo_capture
 from .errors import MediaError, integer
@@ -12,6 +13,9 @@ from .selection import available, interpret
 from .source import decode_capture
 from .store import Store
 from .waveform import waveform
+
+BRANCH_ID_RE = re.compile(r'^[A-Za-z0-9_-]{1,40}$')
+LABEL_MAX = 80
 
 
 class Workbench:
@@ -80,17 +84,41 @@ class Workbench:
         count = atlas_info(self.capture(key).video, len(preview.picture))['sheets']
         return self._sheet(key, self.choice(key, raw), integer(index, '预演页', 0, count - 1))
 
-    def save(self, key, raw, expected):
+    def save(self, key, raw, expected, branch=None, base_revision=None, branch_label=None):
         expected = integer(expected, '预期稿号', 0, 2 ** 31 - 2)
-        return self.store.save(key, self.choice(key, raw), expected)
+        if base_revision is not None:
+            base_revision = integer(base_revision, '分支来源稿号', 1, 2 ** 31 - 1)
+        if branch is not None and (not isinstance(branch, str) or not BRANCH_ID_RE.fullmatch(branch)):
+            raise MediaError('分支编号无效')
+        if branch_label is not None:
+            branch_label = self._label(branch_label)
+        return self.store.save(key, self.choice(key, raw), expected,
+                               branch=branch, base_revision=base_revision, branch_label=branch_label)
+
+    @staticmethod
+    def _label(label):
+        if not isinstance(label, str) or not label.strip() or len(label.strip()) > LABEL_MAX \
+                or not label.strip().isprintable():
+            raise MediaError(f'名称须为 1 至 {LABEL_MAX} 个可见字符')
+        return label.strip()
+
+    def branches(self, key):
+        return self.store.branches(key)
+
+    def open_branch(self, key, base_revision, label=None):
+        base_revision = integer(base_revision, '来源稿编号', 1, 2 ** 31 - 1)
+        label = self._label(label) if label is not None else None
+        return self.store.open_branch(key, base_revision, label)
 
     def freeze(self, key, revision):
         capture = self.capture(key)
         revision = integer(revision, '接缝稿编号', 1, 2 ** 31 - 1)
-        raw = self.store.draft(key, revision)
         existing = self.store.handoff_by_revision(key, revision)
         if existing is not None:
             return existing
+        raw = self.store.draft(key, revision)
+        meta = self.store.draft_meta(key, revision)
         selection = interpret(capture, raw)
-        summary, blob = make_handoff(capture, selection, revision, self._preview(key, selection))
+        summary, blob = make_handoff(capture, selection, revision,
+                                     self._preview(key, selection), lineage=meta.get('lineage'))
         return self.store.put_handoff(summary, blob)

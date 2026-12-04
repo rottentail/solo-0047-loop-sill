@@ -76,6 +76,21 @@ th { color: var(--muted); font-weight: 500; }
 .history li { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; }
 .history a { color: var(--trace); }
 [hidden] { display: none !important; }
+.line-banner { margin: 0 0 10px; padding: 7px 10px; border: 1px solid var(--line); border-left: 3px solid var(--trace); border-radius: 6px; background: #122027; color: var(--trace); font-size: 12.5px; line-height: 1.5; }
+.freeze-bar { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 8px; background: #141e25; }
+.freeze-bar label { flex: 1 1 230px; margin: 0; }
+.freeze-bar button { flex: 0 0 auto; }
+.branch-group-head { align-items: baseline !important; padding: 12px 0 4px !important; gap: 8px; }
+.branch-group-head strong { font-size: 13px; color: var(--signal); letter-spacing: .02em; }
+.branch-group-head .branch-source { color: var(--muted); font-size: 12px; text-align: right; }
+.history-draft .draft-desc { display: grid; gap: 3px; min-width: 0; }
+.draft-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.draft-lineage { color: var(--muted); font-size: 12px; }
+.branch-badge { display: inline-block; padding: 0 8px; border-radius: 999px; font-size: 11px; line-height: 1.7; border: 1px solid; white-space: nowrap; }
+.badge-main { color: var(--trace); border-color: #3d6b60; background: rgba(130, 208, 190, .12); }
+.badge-trial { color: var(--signal); border-color: #7a5a3a; background: rgba(255, 187, 121, .12); }
+button.ghost { background: transparent; color: var(--muted); }
+button.ghost:hover:not(:disabled) { color: var(--signal); }
 @media (max-width: 780px) {
   .workspace { grid-template-columns: minmax(0, 1fr); }
   .source-bar { grid-template-columns: minmax(0, 1fr) auto; }

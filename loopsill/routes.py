@@ -37,6 +37,8 @@ def get(app, req):
             return result(app.store.capture_info(key))
         if route == ['drafts']:
             return result(app.store.drafts(key))
+        if route == ['branches']:
+            return result(app.store.branches(key))
         if route == ['handoffs']:
             return result(app.store.handoffs(key))
         if len(route) == 2 and route[0] == 'frame':
@@ -68,8 +70,37 @@ def post(app, req):
         if mode == 'preview':
             return result(app.preview_info(key, req.json()))
         if mode == 'drafts':
-            body = object_fields(req.json(), ('selection', 'expected'))
-            return result(app.save(key, body['selection'], body['expected']), 201)
+            body = object_fields(req.json(), ('selection', 'expected'),
+                                 optional=('branch', 'base_revision', 'from_revision', 'branch_from',
+                                          'fork_from', 'parent_revision', 'branch_label'))
+            branch = body.get('branch')
+            base_revision = body.get('base_revision')
+            if base_revision is None:
+                for alias in ('from_revision', 'branch_from', 'fork_from', 'parent_revision'):
+                    if body.get(alias) is not None:
+                        base_revision = body[alias]
+                        break
+            branch_label = body.get('branch_label')
+            if isinstance(branch, dict):
+                # 兼容 {branch: {base_revision, label}} 的一次性开分支并保存写法
+                spec = object_fields(branch, (), optional=('id', 'base_revision', 'from_revision',
+                                                            'branch_from', 'fork_from',
+                                                            'parent_revision', 'label'))
+                if base_revision is None:
+                    for alias in ('base_revision', 'from_revision', 'branch_from',
+                                   'fork_from', 'parent_revision'):
+                        if spec.get(alias) is not None:
+                            base_revision = spec[alias]
+                            break
+                if branch_label is None:
+                    branch_label = spec.get('label')
+                branch = spec.get('id')
+            return result(app.save(key, body['selection'], body['expected'],
+                                   branch=branch, base_revision=base_revision,
+                                   branch_label=branch_label), 201)
+        if mode == 'branches':
+            body = object_fields(req.json(), ('base_revision',), optional=('label',))
+            return result(app.open_branch(key, body['base_revision'], body.get('label')), 201)
         if mode == 'handoffs':
             body = object_fields(req.json(), ('revision',))
             return result(app.freeze(key, body['revision']), 201)

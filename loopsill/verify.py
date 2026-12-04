@@ -39,7 +39,8 @@ def verify_handoff(blob):
     entries = read_members(blob)
     try:
         manifest = json.loads(entries[MANIFEST])
-        object_fields(manifest, ('id', 'version', 'source', 'selection', 'revision', 'output', 'members'))
+        object_fields(manifest, ('id', 'version', 'source', 'selection', 'revision', 'output', 'members'),
+                      optional=('lineage',))
         manifest_id = manifest.pop('id')
         if type(manifest['version']) is not int or manifest['version'] != SCHEMA_VERSION or identity(manifest) != manifest_id:
             raise MediaError('环带版本或内容编号不符')
@@ -47,6 +48,7 @@ def verify_handoff(blob):
         if json_bytes(manifest) != entries[MANIFEST]:
             raise MediaError('环带清单未采用约定编码')
         integer(manifest['revision'], '接缝稿编号', 1, 2 ** 31 - 1)
+        verify_lineage(manifest.get('lineage'))
         object_fields(manifest['members'], (PICTURE, SOUND))
         for name in (PICTURE, SOUND):
             receipt = manifest['members'][name]
@@ -61,6 +63,23 @@ def verify_handoff(blob):
         if isinstance(exc, MediaError):
             raise
         raise MediaError('环带清单字段无效') from exc
+
+
+def verify_lineage(lineage):
+    """分支谱系是可选的追加证据：旧版无谱系封包仍可核验，新封包的谱系须自洽。"""
+    if lineage is None:
+        return
+    if not isinstance(lineage, dict):
+        raise MediaError('环带来源谱系字段无效')
+    object_fields(lineage, ('branch', 'branch_label', 'kind'),
+                  optional=('base_revision', 'parent_revision'))
+    if not isinstance(lineage['branch'], str) or not lineage['branch']:
+        raise MediaError('环带分支编号无效')
+    if lineage['kind'] not in ('main', 'trial'):
+        raise MediaError('环带分支类型无效')
+    for key in ('base_revision', 'parent_revision'):
+        if lineage.get(key) is not None:
+            integer(lineage[key], f'谱系{key}', 1, 2 ** 31 - 1)
 
 
 def verify_facts(manifest, video, audio):
