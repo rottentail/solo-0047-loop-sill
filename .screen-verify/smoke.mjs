@@ -1,0 +1,31 @@
+import {chromium} from 'playwright';
+const browser = await chromium.launch({headless:true, args:['--autoplay-policy=no-user-gesture-required']});
+const context = await browser.newContext({viewport:{width:1440,height:900}});
+const main = await context.newPage();
+const errs=[];
+main.on('pageerror', e=>errs.push('main '+e.message));
+const popups=[];
+context.on('page', p=>{ popups.push(p); p.on('pageerror', e=>errs.push('popup '+e.message)); p.on('console', m=>{ if(m.type()==='error') errs.push('popup console '+m.text()); }); });
+await main.goto('http://127.0.0.1:8791/', {waitUntil:'domcontentloaded'});
+await main.waitForSelector('#preview:not([disabled])', {timeout:15000});
+await main.click('#preview');
+await main.waitForFunction(()=>window.__loopSill?.hasMedia===true, null, {timeout:30000});
+console.log('main ready frames=', await main.evaluate(()=>__loopSill.frameCount));
+await main.click('#open-screen');
+await new Promise(r=>setTimeout(r,2500));
+console.log('popups=', popups.length);
+const sp = popups[0];
+if (sp) {
+  await sp.waitForLoadState('domcontentloaded');
+  const st = await sp.evaluate(()=>window.__screen?.state ?? null);
+  console.log('screen state=', JSON.stringify(st));
+  await main.click('#play');
+  await new Promise(r=>setTimeout(r,1500));
+  console.log('main frame=', await main.evaluate(()=>__loopSill.frame), 'playing=', await main.evaluate(()=>__loopSill.playing));
+  console.log('screen state=', JSON.stringify(await sp.evaluate(()=>window.__screen.state)));
+  await sp.screenshot({path:'/workspace/.screen-verify/shots/smoke-screen.png'});
+  await main.screenshot({path:'/workspace/.screen-verify/shots/smoke-main.png'});
+}
+console.log('ERRORS:', JSON.stringify(errs,null,1));
+await browser.close();
+process.exit(errs.length?1:0);

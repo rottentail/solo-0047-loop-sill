@@ -47,8 +47,12 @@ main { max-width: 1432px; margin: auto; padding: 20px; }
 .projection canvas { width: 100%; height: 100%; position: absolute; object-fit: contain; }
 #projection-empty { color: var(--muted); z-index: 1; }
 #blend { position: absolute; bottom: 10px; left: 10px; padding: 3px 8px; border-radius: 4px; color: #19120a; background: var(--signal); font-size: 12px; }
-.transport { display: grid; grid-template-columns: auto minmax(60px, 1fr) minmax(100px, auto); align-items: center; gap: 12px; margin: 12px 0 16px; }
-.transport output { color: var(--trace); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+.head-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.screen-link { font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-variant-numeric: tabular-nums; }
+.screen-link[data-state="on"] { color: #10201b; background: var(--trace); border-color: var(--trace); font-weight: 650; }
+.transport { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 12px 0 16px; }
+.transport #seek { flex: 1 1 220px; min-width: 160px; }
+.transport output { color: var(--trace); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; min-width: 150px; }
 .wave-block { border-top: 1px solid var(--line); padding-top: 10px; }
 #wave { display: block; width: 100%; height: 78px; background: #10191f; border-radius: 5px; }
 fieldset { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

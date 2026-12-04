@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1116">
+  <title>环映台 · 副屏画面</title>
+  <link rel="stylesheet" href="/static/screen.css">
+</head>
+<body>
+  <main class="screen-stage">
+    <canvas id="screen-canvas" width="128" height="72" aria-label="副屏环播画面"></canvas>
+    <p id="screen-waiting" class="waiting">等待主屏生成双节拍幕预演…<br><span>副屏只显示画面，圈位跟随主屏，不会自行起圈</span></p>
+  </main>
+  <footer class="screen-bar">
+    <div class="screen-id">
+      <span id="screen-status" class="dot" data-state="waiting" aria-hidden="true"></span>
+      <span id="screen-status-text" role="status" aria-live="polite">等待主屏连接</span>
+    </div>
+    <div class="screen-readout" aria-live="off">
+      <output id="screen-frame" data-frame="-1">— / — 格</output>
+      <span id="screen-phase" class="phase">0.000s</span>
+      <span id="screen-source" class="source"></span>
+    </div>
+  </footer>
+  <script type="module" src="/static/screen.js"></script>
+</body>
+</html>

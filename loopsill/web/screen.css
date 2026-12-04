@@ -1,0 +1,72 @@
+:root {
+  color-scheme: dark;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: #0b1116;
+  color: #e7eef0;
+  --line: #2c3a43;
+  --muted: #93a7b0;
+  --trace: #82d0be;
+  --signal: #ffbb79;
+  --error: #ffc0b5;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; overflow: hidden; background: #0b1116; }
+
+.screen-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #060a0d;
+  overflow: hidden;
+}
+#screen-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.waiting {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(80%, 560px);
+  height: fit-content;
+  text-align: center;
+  color: var(--muted);
+  font-size: clamp(14px, 1.6vw, 20px);
+  line-height: 1.9;
+  pointer-events: none;
+}
+.waiting span { font-size: .78em; color: #6f848d; }
+body[data-ready="true"] #screen-waiting { display: none; }
+
+.screen-bar {
+  flex: 0 0 auto;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 14px;
+  border-top: 1px solid var(--line);
+  background: #10191f;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.screen-id { display: flex; align-items: center; gap: 9px; min-width: 0; }
+#screen-status-text { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #5a6d76; flex: 0 0 auto; }
+.dot[data-state="live"] { background: var(--trace); box-shadow: 0 0 8px rgba(130, 208, 190, .8); }
+.dot[data-state="paused"] { background: var(--signal); }
+.dot[data-state="waiting"] { background: #5a6d76; }
+.dot[data-state="stale"] { background: var(--error); }
+.screen-readout { display: flex; align-items: center; gap: 14px; color: var(--trace); white-space: nowrap; }
+#screen-phase { color: var(--muted); }
+#screen-source { color: #6f848d; }
+@media (max-width: 560px) {
+  #screen-source { display: none; }
+  .screen-bar { padding: 0 9px; gap: 8px; font-size: 12px; }
+}

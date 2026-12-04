@@ -2,3 +2,9 @@ __pycache__/
 *.py[cod]
 .DS_Store
 .loopsill-data/
+
+# 本地浏览器复核工具的依赖与下载的运行库（脚本与报告保留）
+.screen-verify/node_modules/
+.screen-verify/chromium-libs/
+.screen-verify/debs/
+.screen-verify/*.log

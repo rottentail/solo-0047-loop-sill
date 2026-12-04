@@ -28,10 +28,12 @@
     <div id="notice" role="status" aria-live="polite"></div>
     <div class="workspace">
       <section class="panel audition-panel" aria-labelledby="audition-title">
-        <div class="section-head"><h2 id="audition-title">环播预演</h2><span id="plan-summary" class="muted">等待生成</span></div>
+        <div class="section-head"><h2 id="audition-title">环播预演</h2><span class="head-meta"><span id="screen-link" class="screen-link" data-state="off">副屏未开</span><span id="plan-summary" class="muted">等待生成</span></span></div>
         <div class="projection"><canvas id="projection" width="384" height="216" aria-label="环播画面"></canvas><p id="projection-empty">生成后可跨接缝试听</p><span id="blend" hidden>交叠区</span></div>
         <div class="transport">
           <button id="play" type="button" class="accent" disabled>播放</button>
+          <button id="next-contact" type="button" disabled title="跳到下一个接点格（圈首／交叠起点／圈末）">下一接点</button>
+          <button id="open-screen" type="button" disabled title="在独立窗口打开只看画面的副屏，圈位跟随主屏">打开副屏</button>
           <input id="seek" type="range" aria-label="预演画格" min="0" value="0" disabled>
           <output id="playhead">—</output>
         </div>

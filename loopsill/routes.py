@@ -20,6 +20,8 @@ def media(data, content_type, headers=None):
 def get(app, req):
     if req.path == '/':
         return media((WEB / 'index.html').read_bytes(), 'text/html; charset=utf-8')
+    if req.path == '/screen':
+        return media((WEB / 'screen.html').read_bytes(), 'text/html; charset=utf-8')
     parts = req.segments
     if len(parts) == 2 and parts[0] == 'static':
         path = WEB / parts[1]
