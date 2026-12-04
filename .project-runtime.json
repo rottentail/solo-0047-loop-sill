@@ -35,6 +35,10 @@
       "command": "python3 -m loopsill walkthrough preview"
     },
     {
+      "workflow_id": "local",
+      "command": "python3 -m loopsill walkthrough local"
+    },
+    {
       "workflow_id": "freeze",
       "command": "python3 -m loopsill walkthrough freeze"
     },

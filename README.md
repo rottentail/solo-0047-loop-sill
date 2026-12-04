@@ -30,4 +30,6 @@ python3 -m loopsill rehearse ./loop-example.zip ./rehearsal --turns 9
 
 在 `/api/captures/{id}` 下，`measure` 和 `preview` 接收直接的 `start`、`end`、`overlap`、`offset` JSON 对象。`scan` 接收 `selection`、`radius`、`focus`，优先项为 `balanced`、`picture` 或 `sound`。`waveform` 接收 `selection`、`bins`。`drafts` 接收 `selection` 和 `expected`，首次稿号预期值为 0。`handoffs` 接收待封存的 `revision`；通过 `GET /api/handoffs/{id}` 下载。以 `GET` 读取 `drafts` 和 `handoffs` 列表。`frame/{index}` 读取绝对来源画格的 PNG。`preview/audio` 和 `preview/sheet/{index}` 以四个选区参数查询处理后 WAV 或 PNG 拼页。
 
+`local` 接收 `selection` 和 `radius`，返回局部声画清单及所挂完整预演 `preview` 编号；`local-check` 再接收 `expected`，逐格逐样本与指定完整预演核对，编号不符返回 409。`local/audio` 和 `local/sheet/{index}` 以四个选区参数加 `radius` 查询局部 WAV 或 PNG 拼页。工作台在页面载入、生成预演后自动取接点邻域，改选区后点「生成邻域回放」即可先听接点。
+
 独立测试套件延期。合成演练覆盖正常结果及代表性输入错误，服务及离线接收都可在无网络环境运行。

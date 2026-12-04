@@ -5,6 +5,7 @@ from .errors import MediaError, integer
 from .identity import valid_id
 from .handoff import make_handoff
 from .metrics import measure
+from .partial import align_local, compile_local
 from .preview import compile_preview
 from .raster import atlas_info, atlas_png, frame_png
 from .search import scan
@@ -19,7 +20,9 @@ class Workbench:
         self.store = Store(root)
         self._load = lru_cache(maxsize=2)(self._read_source)
         self._preview = lru_cache(maxsize=2)(self._render)
+        self._local = lru_cache(maxsize=8)(self._render_local)
         self._sheet = lru_cache(maxsize=12)(self._render_sheet)
+        self._local_sheet = lru_cache(maxsize=12)(self._render_local_sheet)
 
     def _read_source(self, key):
         source = decode_capture(*self.store.source_bytes(key))
@@ -69,6 +72,35 @@ class Workbench:
         capture = self.capture(key)
         result = self.preview(key, raw)
         return dict(**result.record(capture.video), atlas=atlas_info(capture.video, len(result.picture)))
+
+    def _render_local(self, key, selection, radius):
+        return compile_local(self.capture(key), selection, radius)
+
+    def local(self, key, raw, radius):
+        return self._local(key, self.choice(key, raw), radius)
+
+    def local_info(self, key, raw, radius):
+        capture = self.capture(key)
+        result = self.local(key, raw, radius)
+        return dict(**result.record(capture.video),
+                    atlas=atlas_info(capture.video, len(result.picture)))
+
+    def verify_local(self, key, raw, radius, expected):
+        capture = self.capture(key)
+        valid_id(expected)
+        result = self.local(key, raw, radius)
+        return align_local(capture, result, self.preview(key, raw), expected)
+
+    def _render_local_sheet(self, key, selection, radius, sheet):
+        capture = self.capture(key)
+        local = self._local(key, selection, radius)
+        return atlas_png(capture.video, local.picture, sheet)
+
+    def local_sheet(self, key, raw, radius, index):
+        local = self.local(key, raw, radius)
+        count = atlas_info(self.capture(key).video, len(local.picture))['sheets']
+        return self._local_sheet(key, self.choice(key, raw), radius,
+                                 integer(index, '局部预演页', 0, count - 1))
 
     def _render_sheet(self, key, selection, sheet):
         capture = self.capture(key)

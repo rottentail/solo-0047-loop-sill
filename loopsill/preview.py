@@ -23,10 +23,14 @@ class Preview:
                     fps=[video.rate.numerator, video.rate.denominator])
 
 
+def full_preview_id(capture, selection):
+    return identity([capture.id, selection.record()])
+
+
 def compile_preview(capture, selection):
     plan = make_plan(capture, selection)
     picture = tuple(render_picture(capture.video, plan))
     audio = render_sound(capture.audio, plan)
-    return Preview(identity([capture.id, selection.record()]), plan, picture, audio,
+    return Preview(full_preview_id(capture, selection), plan, picture, audio,
                    measure(capture, selection),
                    boundary(capture.video, audio, picture[0], picture[-1], 0, audio.frames))

@@ -50,6 +50,11 @@ main { max-width: 1432px; margin: auto; padding: 20px; }
 .transport { display: grid; grid-template-columns: auto minmax(60px, 1fr) minmax(100px, auto); align-items: center; gap: 12px; margin: 12px 0 16px; }
 .transport output { color: var(--trace); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
 .wave-block { border-top: 1px solid var(--line); padding-top: 10px; }
+.local-block { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+.local-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.local-controls input { width: 76px; }
+#local-note { padding-top: 8px; }
+#local-note[data-error="true"] { color: var(--error); }
 #wave { display: block; width: 100%; height: 78px; background: #10191f; border-radius: 5px; }
 fieldset { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 label { display: grid; gap: 5px; color: var(--muted); font-size: 13px; }

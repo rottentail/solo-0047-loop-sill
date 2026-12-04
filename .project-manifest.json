@@ -77,6 +77,11 @@
       "responsibility": "编译单圈声画供预演及封存复用"
     },
     {
+      "id": "local",
+      "path": "loopsill/partial.py",
+      "responsibility": "从完整单圈计划裁出接点邻域并逐格逐样本对账，拒绝沿用上一稿偏移"
+    },
+    {
       "id": "plan",
       "path": "loopsill/plan.py",
       "responsibility": "声明单圈输出到来源画格的映射"
@@ -210,20 +215,43 @@
       "id": "preview",
       "name": "生成可环播的声画预演",
       "entry": "POST /api/captures/{id}/preview",
-      "success": "同一计划产生拼页、PCM 与交叠位置",
-      "failure": "越界拼页拒绝，切换选区使旧试听失效",
+      "success": "同一计划产生拼页、PCM 与交叠位置，接点邻域可直接挂在其上回放",
+      "failure": "越界拼页拒绝，切换选区使旧试听及旧邻域失效",
       "verification": "python3 -m loopsill walkthrough preview",
       "steps": [
         "共用画格编排和 PCM 时钟",
-        "同一计划产生拼页、PCM 与交叠位置"
+        "同一计划产生拼页、PCM 与交叠位置",
+        "接点邻域从同一计划裁出，可逐格逐样本对回完整预演"
       ],
       "module_ids": [
         "workbench",
         "preview",
+        "local",
         "plan",
         "picture",
         "sound",
         "raster",
+        "audition"
+      ]
+    },
+    {
+      "id": "local-audition",
+      "name": "预听接点邻域",
+      "entry": "POST /api/captures/{id}/local · POST /api/captures/{id}/local-check",
+      "success": "接点邻域声画取自最新完整单圈计划，逐格逐样本与完整预演一致",
+      "failure": "沿用上一稿选区、拾音偏移或画格编排时拒绝",
+      "verification": "python3 -m loopsill walkthrough local",
+      "steps": [
+        "从完整计划裁取邻域",
+        "接点邻域声画取自最新完整单圈计划，逐格逐样本与完整预演一致"
+      ],
+      "module_ids": [
+        "workbench",
+        "local",
+        "preview",
+        "plan",
+        "sound",
+        "picture",
         "audition"
       ]
     },

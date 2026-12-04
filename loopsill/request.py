@@ -28,8 +28,15 @@ class Request:
         return path_number(self.param(key))
 
     def selection(self):
-        if set(self.query) != {'start', 'end', 'overlap', 'offset'}:
+        keys = {'start', 'end', 'overlap', 'offset'}
+        if set(self.query) != keys:
             raise MediaError('预演选区字段不完整')
+        return {key: self.number(key) for key in self.query}
+
+    def local_selection(self):
+        keys = {'start', 'end', 'overlap', 'offset', 'radius'}
+        if set(self.query) != keys:
+            raise MediaError('局部预演须给出选区和接点邻域格数')
         return {key: self.number(key) for key in self.query}
 
     def body(self, content_type, limit):

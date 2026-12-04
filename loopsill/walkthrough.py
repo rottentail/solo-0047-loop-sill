@@ -90,6 +90,36 @@ def preview(app, _root, item):
     return dict(frame_count=plan['frame_count'], sample_count=plan['sample_count'], last_frame=plan['frames'][-1], before=info['before'], after=info['after'])
 
 
+def local(app, _root, item):
+    key, choice = item['id'], item['suggested']
+    radius = 6
+    # 1) 分数帧率下的长选区，邻域落在交叠区且覆盖接点。
+    long = dict(choice, start=0, end=78, overlap=8)
+    full = app.preview_info(key, long)
+    nearby = app.local_info(key, long, radius)
+    check = app.verify_local(key, long, radius, full['id'])
+    require(nearby['preview'] == full['id'] and nearby['tail_frames'] == radius, '局部声画须挂在同一完整预演上')
+    require(check['picture_match'] and check['samples_match'] and check['compared_samples'] == nearby['sample_count'],
+            '局部声画须与完整预演逐格逐样本一致')
+    require(nearby['source_plan']['sample_count'] != nearby['frame_count'] * (nearby['source_plan']['boundaries'][1] - nearby['source_plan']['boundaries'][0]),
+            '分数帧率下局部样本边界须按绝对画格逐格计算')
+    # 2) 只改交叠格数，局部编号与所挂完整预演都须变。
+    thinner = app.local_info(key, dict(long, overlap=6), radius)
+    thicker = app.local_info(key, dict(long, overlap=10), radius)
+    require(thinner['id'] != thicker['id'] and thinner['preview'] != thicker['preview'], '交叠改动须产生新的局部与完整编号')
+    require(any(row['head'] is not None for row in nearby['frames']), '交叠区的邻域格须保留尾头映射')
+    # 3) 工位刚播放上一稿：旧偏移的局部不得冒充新选区。
+    previous = app.preview_info(key, dict(long, offset=long['offset'] - 4))
+    rejects(lambda: app.verify_local(key, long, radius, previous['id']), 409)
+    rejects(lambda: app.verify_local(key, dict(long, offset=long['offset'] - 4), radius, full['id']), 409)
+    rejects(lambda: app.verify_local(key, long, radius, '0' * 64), 409)
+    rejects(lambda: app.local_info(key, long, 0), 400)
+    return dict(preview=full['id'], selection=long, frame_count=nearby['frame_count'],
+                sample_count=nearby['sample_count'], tail_frames=nearby['tail_frames'],
+                head_frames=nearby['head_frames'], first=check['frames'][0],
+                seam=check['frames'][radius - 1], overlap_ids=[thinner['id'][:12], thicker['id'][:12]])
+
+
 def sealed(app, item):
     key = item['id']
     first = app.save(key, item['suggested'], 0)
@@ -155,7 +185,8 @@ def rehearsal(app, root, item):
 
 
 FLOWS = dict(ingest=ingest, measure=measurement, scan=search, save=save, inspect=inspect,
-             preview=preview, freeze=freeze, download=download, verify=verify, rehearse=rehearsal)
+             preview=preview, local=local, freeze=freeze, download=download, verify=verify,
+             rehearse=rehearsal)
 
 
 def exercise(name):

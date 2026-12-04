@@ -36,6 +36,21 @@
           <output id="playhead">—</output>
         </div>
         <div class="wave-block"><div class="section-head"><h3>源拾音峰值</h3><span id="wave-span" class="muted"></span></div><canvas id="wave" width="720" height="90" aria-label="声道峰值波形"></canvas></div>
+        <div class="local-block">
+          <div class="section-head"><h3>接点邻域优先回放</h3><span id="local-summary" class="muted">等待生成</span></div>
+          <div class="projection"><canvas id="local-projection" width="384" height="216" aria-label="接点邻域画面"></canvas><p id="local-empty">改选区后可先听接点邻域</p><span id="local-blend" hidden>交叠区</span></div>
+          <div class="transport">
+            <button id="local-play" type="button" class="accent" disabled>播放邻域</button>
+            <input id="local-seek" type="range" aria-label="接点邻域画格" min="0" value="0" disabled>
+            <output id="local-playhead">—</output>
+          </div>
+          <div class="local-controls">
+            <label>邻域格数<input id="local-radius" type="number" min="1" max="32" step="1" value="6" required></label>
+            <button id="local-run" type="button" class="accent" disabled>生成邻域回放</button>
+            <button id="local-check" type="button" disabled>逐格逐样本核对</button>
+          </div>
+          <p id="local-note" class="muted">局部声画只在完整单圈计划内取样，不与完整预演另算偏移。</p>
+        </div>
       </section>
       <section class="panel splice-panel" aria-labelledby="splice-title">
         <div class="section-head"><h2 id="splice-title">接缝选区</h2><span id="active-revision" class="muted"></span></div>

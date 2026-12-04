@@ -45,6 +45,14 @@ def get(app, req):
             return media(encode_wav(app.preview(key, req.selection()).audio), 'audio/wav')
         if len(route) == 3 and route[:2] == ['preview', 'sheet']:
             return media(app.preview_sheet(key, req.selection(), path_number(route[2])), 'image/png')
+        if route == ['local', 'audio']:
+            selection = req.local_selection()
+            radius = selection.pop('radius')
+            return media(encode_wav(app.local(key, selection, radius).audio), 'audio/wav')
+        if len(route) == 3 and route[:2] == ['local', 'sheet']:
+            selection = req.local_selection()
+            radius = selection.pop('radius')
+            return media(app.local_sheet(key, selection, radius, path_number(route[2])), 'image/png')
     raise MediaError('地址不存在', status=404)
 
 
@@ -67,6 +75,12 @@ def post(app, req):
             return result(app.waveform(key, body['selection'], body['bins']))
         if mode == 'preview':
             return result(app.preview_info(key, req.json()))
+        if mode == 'local':
+            body = object_fields(req.json(), ('selection', 'radius'))
+            return result(app.local_info(key, body['selection'], body['radius']))
+        if mode == 'local-check':
+            body = object_fields(req.json(), ('selection', 'radius', 'expected'))
+            return result(app.verify_local(key, body['selection'], body['radius'], body['expected']))
         if mode == 'drafts':
             body = object_fields(req.json(), ('selection', 'expected'))
             return result(app.save(key, body['selection'], body['expected']), 201)
