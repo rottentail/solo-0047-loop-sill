@@ -186,5 +186,41 @@ $('#scan').addEventListener('submit', event => {
     notice('已按接点差异排列等长候选');
   });
 });
+async function loadConfluenceLedger() {
+  const bar = $('#confluence-bar');
+  if (!bar) return;
+  try {
+    const ledger = await json('/api/confluence/ledger');
+    if (!ledger.entries?.length) {
+      bar.hidden = true;
+      return;
+    }
+    bar.replaceChildren();
+    const title = document.createElement('div');
+    title.className = 'confluence-title';
+    title.textContent = `工位合流台账 · 共同来源复用 1 份 · ${ledger.entries.length} 个有出处的稿`;
+    bar.append(title);
+    for (const entry of ledger.entries) {
+      const row = document.createElement('div');
+      row.className = 'confluence-entry';
+      const {start, end, overlap, offset} = entry.selection;
+      const text = document.createElement('span');
+      text.textContent = `${entry.origin_label} · 原第 ${entry.origin_revision} 稿 → 会议第 ${entry.merged_revision} 稿 · [${start}, ${end}) · 叠 ${overlap} · 偏移 ${offset}`;
+      row.append(text);
+      if (entry.handoff) {
+        const link = document.createElement('a');
+        link.href = `/api/handoffs/${entry.handoff.id}`;
+        link.textContent = '打开原环带 ZIP';
+        row.append(link);
+      }
+      bar.append(row);
+    }
+    bar.hidden = false;
+  } catch {
+    bar.hidden = true;
+  }
+}
+
 playerEvents(notice);
+loadConfluenceLedger();
 run(refreshPicker);

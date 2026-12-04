@@ -154,8 +154,41 @@ def rehearsal(app, root, item):
     return data
 
 
+def confluence_flow(app, root, item):
+    """r005 工位合流演练：两套内置素材工位 -> 分阶段合流 -> 防覆盖 -> 历史入口打开。"""
+    from .confluence import run_scenario
+
+    report = run_scenario(Path(root) / 'confluence', kind='pendulum')
+    stations = report['stations']
+    require(len(stations) == 2, '须实际建出两套工位目录')
+    west, east = stations
+    require(west['source']['capture_id'] == east['source']['capture_id'], '两工位须复用同一对素材身份')
+    w, e = west['draft']['selection'], east['draft']['selection']
+    require(w['offset'] != e['offset'] and w['overlap'] != e['overlap'],
+            '两稿第 1 稿的偏移与交叠必须不同')
+    proof = report['no_overwrite_proof']
+    require(proof['preserved'], '第二次部分导入不得覆盖任一稿，且重跑须幂等')
+    require(len(report['verify']) >= 4 and all(bundle['verified'] for bundle in report['verify']),
+            '两个原环带与合流副本都须通过独立核验')
+    history = report['history_open']
+    require(history['passed'], '交接后须能从历史入口打开两份原结果且字节一致')
+    require(report['stages'][0]['imported_drafts'] == 1, '阶段一先导入西工位一稿')
+    stage_partial = report['stages'][1]
+    require(stage_partial['imported_drafts'] == 1 and stage_partial['skipped_drafts'] == 1,
+            '阶段二部分存在：西稿跳过、东稿新增，各一稿')
+    require(report['stages'][2]['imported_drafts'] == 0, '完整重跑不得再导入任何稿')
+    return dict(common_capture=report['common_source']['capture_id'],
+                difference=report['difference']['finding'],
+                merged_revisions=[entry['merged_revision'] for entry in stage_partial['entries']],
+                verify_bundles=[dict(relative=b['relative'], id=b['id'][:12],
+                                     frames=b['frame_count'], samples=b['sample_count'])
+                                for b in report['verify']],
+                no_overwrite=proof, history_open=history)
+
+
 FLOWS = dict(ingest=ingest, measure=measurement, scan=search, save=save, inspect=inspect,
-             preview=preview, freeze=freeze, download=download, verify=verify, rehearse=rehearsal)
+             preview=preview, freeze=freeze, download=download, verify=verify, rehearse=rehearsal,
+             confluence=confluence_flow)
 
 
 def exercise(name):

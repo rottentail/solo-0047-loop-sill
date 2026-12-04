@@ -74,7 +74,14 @@ th { color: var(--muted); font-weight: 500; }
 .scan-controls input { width: 76px; }
 .history { list-style: none; padding: 0; margin: 0; }
 .history li { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.history-info { display: grid; gap: 5px; min-width: 0; }
+.origin-badge { justify-self: start; font-size: 12px; color: var(--trace); border: 1px solid var(--trace); border-radius: 999px; padding: 1px 10px; white-space: nowrap; }
 .history a { color: var(--trace); }
+.confluence-bar { margin-bottom: 14px; display: grid; gap: 8px; border-color: var(--trace); }
+.confluence-bar[hidden] { display: none !important; }
+.confluence-title { font-weight: 650; color: var(--trace); font-size: 14px; }
+.confluence-entry { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 13px; }
+.confluence-entry a { color: var(--trace); white-space: nowrap; }
 [hidden] { display: none !important; }
 @media (max-width: 780px) {
   .workspace { grid-template-columns: minmax(0, 1fr); }

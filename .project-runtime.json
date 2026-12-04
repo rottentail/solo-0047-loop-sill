@@ -49,6 +49,10 @@
     {
       "workflow_id": "rehearse",
       "command": "python3 -m loopsill walkthrough rehearse"
+    },
+    {
+      "workflow_id": "confluence",
+      "command": "python3 -m loopsill walkthrough confluence"
     }
   ]
 }

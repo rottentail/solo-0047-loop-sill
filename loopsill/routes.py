@@ -27,6 +27,11 @@ def get(app, req):
             return media(path.read_bytes(), guess_type(path.name)[0] or 'text/javascript')
     if parts == ['api', 'captures']:
         return result(app.store.captures())
+    if parts == ['api', 'confluence', 'ledger']:
+        ledger = getattr(app, 'confluence_ledger', None)
+        if not callable(ledger):
+            raise MediaError('当前工位目录没有合流台账', status=404)
+        return result(ledger())
     if len(parts) == 3 and parts[:2] == ['api', 'handoffs']:
         summary, blob = app.store.handoff(valid_id(parts[2]))
         return media(blob, 'application/zip', {'Content-Disposition': f'attachment; filename="loop-{summary["id"][:12]}.zip"'})

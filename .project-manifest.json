@@ -92,6 +92,11 @@
       "responsibility": "用 Web Audio 样本时钟切换画格并处理拖动"
     },
     {
+      "id": "history",
+      "path": "loopsill/web/history.js",
+      "responsibility": "历史稿与交付环带列表、打开原稿、下载环带与工位出处徽标"
+    },
+    {
       "id": "handoff",
       "path": "loopsill/handoff.py",
       "responsibility": "生成独立接收的稳定媒体 ZIP"
@@ -110,6 +115,11 @@
       "id": "repetition",
       "path": "loopsill/repetition.py",
       "responsibility": "估算输出限制并计算多圈的绝对样本边界"
+    },
+    {
+      "id": "confluence",
+      "path": "loopsill/confluence.py",
+      "responsibility": "两个离线工位的可重跑合流：共同来源复用、出处稿与环带幂等导入、防覆盖、历史入口打开"
     }
   ],
   "workflows": [
@@ -299,6 +309,30 @@
         "clock",
         "sound",
         "handoff"
+      ]
+    },
+    {
+      "id": "confluence",
+      "name": "两个离线工位的可重跑合流",
+      "entry": "python3 -m loopsill confluence scenario --out r005-confluence",
+      "success": "共同来源按内容身份复用一份，两工位不同偏移/交叠的第 1 稿与环带带出处合流，重跑不覆盖",
+      "failure": "工位缺少出处描述、来源字节冲突或已合流稿与原稿不一致时拒绝导入",
+      "verification": "python3 -m loopsill walkthrough confluence",
+      "steps": [
+        "用内置素材实际建出两套工位目录并各自封存第 1 稿",
+        "分阶段合流并以出处键幂等导入，第二次部分导入不覆盖任一稿",
+        "独立核验两份原环带并从历史入口 HTTP 接口打开两份原结果"
+      ],
+      "module_ids": [
+        "confluence",
+        "store",
+        "workbench",
+        "handoff",
+        "verify",
+        "offline",
+        "routes",
+        "server",
+        "history"
       ]
     }
   ],

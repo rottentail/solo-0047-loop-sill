@@ -70,6 +70,9 @@ class ProjectionServer(ThreadingHTTPServer):
 
 
 def serve(root, port):
-    with ProjectionServer(('127.0.0.1', port), Workbench(root)) as server:
+    from .confluence import ConfluenceWorkbench, is_confluence_root
+
+    app = ConfluenceWorkbench(root) if is_confluence_root(root) else Workbench(root)
+    with ProjectionServer(('127.0.0.1', port), app) as server:
         print(f'环映台已打开 http://127.0.0.1:{server.server_port}', flush=True)
         server.serve_forever()

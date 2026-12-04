@@ -9,6 +9,15 @@ export async function readHistory(id) {
   return {drafts, handoffs};
 }
 
+function provenanceBadge(draft) {
+  if (!draft.origin_label) return null;
+  const badge = document.createElement('span');
+  badge.className = 'origin-badge';
+  badge.textContent = `出处 ${draft.origin_label} · 原第 ${draft.origin_revision} 稿`;
+  badge.title = `来自离线工位 ${draft.origin}`;
+  return badge;
+}
+
 export function showHistory(data, open, freeze) {
   list.replaceChildren();
   empty.hidden = Boolean(data?.drafts.length);
@@ -16,9 +25,14 @@ export function showHistory(data, open, freeze) {
   const frozen = new Map(data.handoffs.map(item => [item.revision, item]));
   for (const draft of data.drafts) {
     const item = document.createElement('li');
+    const info = document.createElement('div');
+    info.className = 'history-info';
     const description = document.createElement('span');
-    const {start, end, overlap} = draft.selection;
-    description.textContent = `第 ${draft.revision} 稿 · [${start}, ${end}) · 叠 ${overlap} 格`;
+    const {start, end, overlap, offset} = draft.selection;
+    description.textContent = `第 ${draft.revision} 稿 · [${start}, ${end}) · 叠 ${overlap} 格 · 偏移 ${offset} 样本`;
+    info.append(description);
+    const badge = provenanceBadge(draft);
+    if (badge) info.append(badge);
     const actions = document.createElement('div');
     actions.className = 'button-row';
     const button = document.createElement('button');
@@ -38,7 +52,7 @@ export function showHistory(data, open, freeze) {
       seal.addEventListener('click', () => freeze(draft.revision));
       actions.append(seal);
     }
-    item.append(description, actions);
+    item.append(info, actions);
     list.append(item);
   }
 }
